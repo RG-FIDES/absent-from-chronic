@@ -54,3 +54,6 @@ Rscript _frontend-N/scripts/audit-fidelity.R _frontend-N
 - Do not re-author site content in this step.
 - This prompt is for validation and reporting only.
 - For deep analysis of drift, use the `publishing-fidelity-audit` skill.
+- If remediation is a bounded change to one existing EDITED page, use
+   `/revise-frontend-page`; if it changes structure or protocol intent, use the
+   Publishing Interviewer.

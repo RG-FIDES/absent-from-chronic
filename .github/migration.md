@@ -1,5 +1,7 @@
 # Orchestra Migration Whitelist
 
+**Template ID**: `2026-08-06`
+
 This document is the authoritative **whitelist of project-agnostic files** in `.github/`
 that are safe to migrate into another repository. It exists so that a human or an agent
 lifting the AI-support system into a repository that is behind on its version can copy the
@@ -81,6 +83,14 @@ exactly when copying into the target repo.
 │   │       └── export-frontend-site-pdfs.R
 │   ├── publishing-fidelity-audit/
 │   │   └── SKILL.md
+│   ├── revise-analysis-page/
+│   │   ├── SKILL.md
+│   │   └── scripts/
+│   │       └── inspect-analysis-page.ps1
+│   ├── revise-frontend-page/
+│   │   ├── SKILL.md
+│   │   └── scripts/
+│   │       └── inspect-edited-page.ps1
 │   ├── update-frontend/
 │   │   └── SKILL.md
 │   └── validate-cache-manifest/
@@ -169,6 +179,11 @@ content in `analysis/`.
 │   └── report-composition.instructions.md
 ├── prompts/
 │   └── composing-new.prompt.md
+├── skills/
+│   └── revise-analysis-page/
+│       ├── SKILL.md
+│       └── scripts/
+│           └── inspect-analysis-page.ps1
 └── templates/
     ├── composing-contract-template.md
     ├── composing-template.R
@@ -184,6 +199,8 @@ content in `analysis/`.
   reader calls).
 - Compose `analysis/data-primer-1/` first in the target repo — it is data-specific and is
   never migrated, only produced fresh.
+- PowerShell is required for the deterministic hash preflight used by
+  `revise-analysis-page`.
 
 ### Publishing Orchestra
 
@@ -216,6 +233,10 @@ static Quarto website from analytical content in `_frontend-*`.
 │   │       └── export-frontend-site-pdfs.R
 │   ├── publishing-fidelity-audit/
 │   │   └── SKILL.md
+│   ├── revise-frontend-page/
+│   │   ├── SKILL.md
+│   │   └── scripts/
+│   │       └── inspect-edited-page.ps1
 │   └── update-frontend/
 │       └── SKILL.md
 └── templates/
@@ -230,6 +251,8 @@ static Quarto website from analytical content in `_frontend-*`.
 - `hooks/*.json` reminder paths may need adjustment to match the target repo layout.
 - Prerequisites: [Quarto](https://quarto.org/) and R installed; the target repo has at
   least one EDA beyond EDA-1 and one non-exploratory report with rendered HTML.
+- PowerShell is required for the deterministic hash preflight used by
+  `revise-frontend-page`.
 
 ## Extra-Orchestral Map
 

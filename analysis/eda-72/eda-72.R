@@ -809,6 +809,97 @@ ggsave(
   width = a4_landscape_width, height = a4_landscape_height, dpi = 300
 )
 
+# ---- g122-data-prep ----------------------------------------------------------
+# The g12 comparison held at the raw scale: one bar per reported day, no
+# coarsening. Top row is the Chronic Days group (>=1 day missed because of a
+# chronic condition); bottom row is the Non-Chronic Days group (>=1 day missed
+# and none of them chronic). Both rows carry the SAME measure, days_absent_total,
+# and are completed over its full 1-63 support so the two rows share one x axis.
+g122_group_exact <- ds0 %>%
+  filter(days_absent_total > 0) %>%
+  transmute(
+    outcome_group = factor(
+      as.character(outcome_group),
+      levels = c("Chronic Days", "Non-Chronic Days")
+    ),
+    day_value = as.integer(days_absent_total)
+  ) %>%
+  count(outcome_group, day_value, name = "n_raw") %>%
+  tidyr::complete(
+    outcome_group,
+    day_value = seq_len(days_absent_max),
+    fill = list(n_raw = 0L)
+  )
+
+stopifnot(sum(g122_group_exact$n_raw) == n_any_days)
+
+g122_group_means <- ds0 %>%
+  filter(days_absent_total > 0) %>%
+  group_by(outcome_group) %>%
+  summarise(
+    mean_total = weighted_mean(days_absent_total, weight_value),
+    .groups = "drop"
+  )
+
+# ---- g122 --------------------------------------------------------------------
+g122_left_partition <- build_partition_panel(g12_partition_summary, "g122")
+
+g122_right_group_exact <- g122_group_exact %>%
+  ggplot(aes(x = day_value, y = n_raw, fill = outcome_group)) +
+  geom_col(width = 0.9) +
+  facet_grid(outcome_group ~ ., scales = "free_y") +
+  scale_fill_manual(values = outcome_group_colours, guide = "none") +
+  scale_x_continuous(
+    breaks = unique(c(1, seq(5, days_absent_max - 3, 5), days_absent_max)),
+    limits = c(0.5, days_absent_max + 0.5),
+    expand = expansion(mult = c(0, 0))
+  ) +
+  scale_y_continuous(labels = scales::label_comma(), expand = expansion(mult = c(0, 0.08))) +
+  labs(
+    title = "Graph g122: Days Absent by Outcome Group, Raw Day Scale",
+    subtitle = paste0(
+      "The g12 comparison with no coarsening: one bar per reported day, 1 to ",
+      days_absent_max, ". Both rows show days_absent_total.\n",
+      "Top: Chronic = >=1 day missed because of a chronic condition (n = ",
+      scales::comma(n_chronic_days), "). ",
+      "Bottom: Non-Chronic = >=1 day missed, but w/o chronic (n = ",
+      scales::comma(n_non_chronic_days), ").\n",
+      "Weighted mean days absent: ",
+      sprintf("%.1f", g122_group_means$mean_total[
+        g122_group_means$outcome_group == "Chronic Days"
+      ]),
+      " (Chronic) and ",
+      sprintf("%.1f", g122_group_means$mean_total[
+        g122_group_means$outcome_group == "Non-Chronic Days"
+      ]),
+      " (Non-Chronic). Row scales are free."
+    ),
+    x = "Exact reported days (days_absent_total)",
+    y = "Respondent count"
+  ) +
+  theme_minimal(base_size = 10) +
+  theme(
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(size = 7),
+    plot.title.position = "plot"
+  )
+
+g122_group_exact_distribution <- compose_two_panel_grob(
+  g122_left_partition,
+  g122_right_group_exact,
+  left_width = 0.22,
+  right_width = 0.78
+)
+
+grid::grid.draw(g122_group_exact_distribution)
+ggsave(
+  paste0(prints_folder, "g122_group_exact_distribution.png"),
+  g122_group_exact_distribution,
+  width = a4_landscape_width, height = a4_landscape_height, dpi = 300
+)
+
 # ---- SECTION: Graph Family g2 ------------------------------------------------
 # AN ILLUSTRATION, not a finding.
 #

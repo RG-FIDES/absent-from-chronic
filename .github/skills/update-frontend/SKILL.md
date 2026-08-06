@@ -87,8 +87,9 @@ git diff --name-only --staged
 ```
 
 If the user named the changed source(s) explicitly, use that list instead. Never
-inspect `content/` or `_site/` to decide what to do — they are generated
-outputs.
+inspect `_site/` to decide what to do; it is generated output. Do inspect
+`content/` before any prose-bearing update because it contains durable,
+human-edited EDITED drafts. Existing prose defaults to preservation.
 
 ### Step 2 - Classify Each Changed Source Against The Contract
 
@@ -101,21 +102,22 @@ is not published by this frontend — flag it and stop.
 
 | Protocol / change | Lane | Action |
 |-------------------|------|--------|
-| VERBATIM (`.md` body) | Scripts | Refresh EDITED copy (Step 3a) |
+| VERBATIM (`.md` body) | Scripts or Interviewer | Report RAW drift; refresh only with explicit `REFRESH_FROM_RAW` approval |
 | REDIRECT (`.R`/`.qmd` -> `.html`) | Scripts | Re-render the report (Step 3b) |
-| ADAPTED / COMPOSED (feeds Pipeline Guide, Home, Site Map) | Writer | `@publishing-writer` (Step 3c) |
+| Existing ADAPTED / COMPOSED prose | Interviewer -> Writer | Contract `PRESERVE` or hash-guarded `REVISE_IN_PLACE` |
 | Site structure or intent (new/moved/renamed page, new audience) | Interviewer -> Writer | `@publishing-interviewer`, then Writer (Step 3d) |
 
-**The boundary is fixed:** scripts reproduce deterministic pages exactly; the
-Writer re-authors page *content* against an unchanged contract; the Interviewer
-re-plans the contract when *structure or intent* changes. The Writer never
-invents structure — routing a structural change straight to it skips the
-editorial planning the Interviewer owns.
+**The boundary is fixed:** scripts reproduce REDIRECT targets mechanically;
+existing EDITED prose is durable. The Interviewer contracts changes against the
+current draft, and the Writer applies only the approved operation. The Writer
+never infers overwrite permission or invents structure.
 
 #### Step 3a - VERBATIM
 
-Script names are generated per frontend. List `_frontend-<ID>/scripts/` and run
-the assembly script that copies contracted sources into `content/`, for example:
+First compare RAW with the EDITED body. If they differ because of human edits,
+the page is no longer VERBATIM; route to the Interviewer to reclassify it. If
+the human explicitly approves replacement, record `REFRESH_FROM_RAW` and the
+current `edited_sha256`, then run the frontend's assembly script, for example:
 
 ```powershell
 Rscript "_frontend-<ID>/scripts/copy-contract-assets.R" "_frontend-<ID>"
@@ -136,8 +138,12 @@ quarto render analysis/<report>/<report>.qmd
 @publishing-writer update _frontend-<ID> from the contract
 ```
 
-The Writer re-reads the contract, reassembles VERBATIM pages, re-authors ADAPTED
-and COMPOSED pages, and regenerates `_quarto.yml`.
+The Writer re-reads the contract, preserves existing pages by default, applies
+only approved revision modes, and regenerates `_quarto.yml`.
+
+For a human-requested bounded change to one existing EDITED page, use
+`/revise-frontend-page <ID> <page> [revision request]` instead of this general
+Writer lane. The page-scoped skill preserves all content outside the delta.
 
 #### Step 3d - Structure / intent
 
@@ -197,5 +203,6 @@ fidelity status. Point the user at
 | `_frontend-<ID>/publishing-contract.prompt.md` | Source -> page -> protocol map (the classifier) |
 | `.github/agents/publishing-writer.agent.md` | Executes content lanes |
 | `.github/agents/publishing-interviewer.agent.md` | Re-plans the contract for structure changes |
+| `.github/skills/revise-frontend-page/SKILL.md` | Safely revises one durable EDITED page in place |
 | `.github/skills/publishing-fidelity-audit/SKILL.md` | Deeper fidelity analysis |
 | `.github/publishing-orchestra.md` | Two-agent architecture reference |

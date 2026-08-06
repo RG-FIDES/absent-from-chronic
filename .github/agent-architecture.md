@@ -98,6 +98,21 @@ This document describes how AI agents coordinate across analytical workflows in 
 
 **Key principle**: Each agent only writes to its namespace. Read-only for all others.
 
+## Bounded Revision Skills
+
+Two page-scoped skills protect human edits when an agent returns to an existing
+document:
+
+- `/revise-analysis-page <page> [bounded change]` revises one QMD in
+  `analysis/`, hash-locking the QMD and paired R script when present.
+- `/revise-frontend-page <ID> <page> [bounded change]` revises one durable page
+  in `_frontend-N/content/`, hash-locking the accepted EDITED baseline.
+
+Use these skills for a specific in-place revision after human editing. Use the
+orchestra agents directly for broad analytical development, site planning, or
+structural change. Both skills preserve content outside the stated Revision
+Delta and stop if the baseline changes before writing.
+
 ## Data Provenance and Artifact Tracking
 
 Artifacts flow through orchestras in sequence:
@@ -119,10 +134,11 @@ Raw Data
 
 When invoked on existing report:
 
-1. Read `report-contract.prompt.md` (mission, status)
-2. Scan `.R` file (detect artifact chunks g*, t*, f*)
-3. Scan `.qmd` file (verify chunk labels match, Data Context present)
-4. Ask: "What would you like to work on next?"
+1. Read the `.qmd` in full as the human-owned prose baseline
+2. Read `report-contract.prompt.md` and flag contradictions without replacing the QMD
+3. Scan `.R` file (detect artifact chunks g*, t*, f*)
+4. For a bounded QMD change, route to `/revise-analysis-page`
+5. Otherwise ask: "What would you like to work on next?"
 
 **State classifications**:
 
@@ -133,7 +149,9 @@ When invoked on existing report:
 
 ### Publishing Writer
 
-Reads contract, checks `content/`, determines resumption point, proceeds deterministically.
+Reads existing `content/` before applying the contract. Existing prose defaults
+to `PRESERVE`; a bounded human-requested change routes through
+`/revise-frontend-page`, while replacement requires explicit approval.
 
 ## Preventing Conflicts
 
@@ -141,13 +159,17 @@ Reads contract, checks `content/`, determines resumption point, proceeds determi
 
 Each agent writes only to its namespace. Conflicts impossible.
 
-### Principle 2: Contract as Specification
+### Principle 2: Contract as Operational Specification
 
 Each orchestra maintains a contract:
 
 - Report Composer: `report-contract.prompt.md`
 - Publishing: `publishing-contract.prompt.md`
 - Pipeline: Implicit phase-specific state
+
+Contracts govern scope, provenance, constraints, and approved operations. They
+are not canonical copies of human-edited prose. Existing QMD and EDITED pages
+remain the text baselines for bounded revision.
 
 ### Principle 3: Read-Only References
 
@@ -163,12 +185,15 @@ Shared reference layers enable coordination without direct communication:
 - **Composer → Everything**: Published artifacts available downstream
 - **Engineer → Everything**: Manifest documents outputs
 
-### Principle 5: Idempotent Reruns
+### Principle 5: Guarded Reruns
 
-Agents can be safely rerun without starting over:
+Agents resume without starting over, but existing prose is not regenerated
+implicitly:
 
-- Composer detects existing work and resumes
-- Publishing Writer regenerates deterministically
+- Composer reads the current QMD first; bounded changes use
+  `/revise-analysis-page`
+- Publishing Writer preserves existing EDITED prose by default; bounded changes
+  use `/revise-frontend-page`
 - Engineer phases allow mid-stream resumption
 
 ## Failure Recovery

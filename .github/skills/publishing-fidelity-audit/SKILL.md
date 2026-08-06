@@ -63,6 +63,14 @@ Classify overall state:
 
 If status is FAIL, list concrete remediation actions per failed page.
 
+Route remediation by scope:
+
+- bounded change to one existing EDITED page: `/revise-frontend-page`;
+- RAW source refresh for a REDIRECT target: `/update-frontend`;
+- navigation, audience, page identity, or protocol change: Publishing
+	Interviewer;
+- verification-only defect: repair the deterministic audit or copy script.
+
 ## Output
 
 - `_frontend-N/FIDELITY_REPORT.md`
@@ -75,4 +83,6 @@ If status is FAIL, list concrete remediation actions per failed page.
 | `.github/publishing-orchestra.md` | Publishing system design reference |
 | `.github/agents/publishing-writer.agent.md` | Writer execution contract |
 | `.github/instructions/publishing-rules.instructions.md` | Protocol rule definitions |
+| `.github/skills/revise-frontend-page/SKILL.md` | Guarded remediation for one EDITED page |
+| `.github/skills/update-frontend/SKILL.md` | RAW-to-PRINTED source refresh routing |
 | `.github/templates/publishing-contract-template.md` | Contract schema and fidelity metadata |

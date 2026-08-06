@@ -32,6 +32,13 @@ When this prompt is invoked:
 7. Write `publishing-contract.prompt.md` to `_frontend-N/`.
 8. Present the result and begin the Interviewer workflow to refine with the human.
 
+## After Initial Rendering
+
+When the human later requests a bounded change to one existing EDITED page, use
+`/revise-frontend-page <frontend-id> <page> [revision request]`. This preserves
+manual edits made after initial assembly. Use the Publishing Interviewer for
+navigation, audience, page identity, or other structural changes.
+
 ## Default Section Mapping
 
 | Navbar Section | Default Sources | Typical Protocol |

@@ -239,6 +239,21 @@ Every report contract (`report-contract.prompt.md`) must include an **Artifact I
 
 The `.R` script and `.qmd` document should address all research questions listed in `report-contract.prompt.md`. If scope changes during development, update the contract **and** the Artifact Inventory.
 
+### Durable QMD Revisions
+
+An existing analysis `.qmd` is a durable, human-owned publication draft. When
+resuming work, read it before the report contract or R script. Human wording,
+emphasis, ordering, comments, and captions are presumed intentional.
+
+For a bounded agentic change, use `/revise-analysis-page`. The workflow records
+pre-write SHA-256 hashes for the QMD and paired R script, patches only the stated
+Revision Delta, and stops on baseline drift. Align stale contract language to
+the accepted QMD; never regenerate the QMD from the contract.
+
+Narrative-only changes preserve the R script byte-identically. Analytical or
+presentation-linked changes must maintain the dual-file pattern, synchronized
+chunk labels, permanent artifact IDs, and an updated Artifact Inventory.
+
 ## Alberta Corporate Visual Identity
 
 Use color palettes from `scripts/graphing/graph-presets.R`:

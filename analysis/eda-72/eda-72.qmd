@@ -352,6 +352,37 @@ This is the graph to consult whenever a reader is tempted to treat "chronic days
 #| fig-cap: "Graph g121: Chronic Days group only (n=3,626), counted twice. Upper row is days_absent_total; lower row is days_absent_chronic. Days 1-5 remain exact; the tail is grouped into five-day work weeks."
 ```
 
+#### g122 - Both Positive-Day Groups on the Raw Day Scale
+
+Graph g122 repeats the g12 comparison with the coarsening removed: one bar per
+reported day across the full 1 to 63 support. The top row holds the respondents who
+missed at least one day because of a chronic condition; the bottom row holds those
+who missed at least one day and none of them chronic. Both rows carry the same
+measure, `days_absent_total`, and are completed over the same support, so the rows
+differ only in who is counted.
+
+The raw scale shows what the work-week bins absorb - the spikes at round numbers
+(5, 10, 14, 15, 20, 30) that reporting habits produce, and the thin scatter across
+the upper tail. Read g12 for shape at a glance and g122 for the reporting texture
+underneath it.
+
+```{r}
+#| label: g122-data-prep
+#| code-summary: Prepare exact one-day frequencies for both positive-day groups
+#| echo: true
+#| code-fold: true
+#| cache: true
+```
+
+```{r}
+#| label: g122
+#| code-summary: Compare both positive-day groups on the raw one-day scale
+#| echo: false
+#| fig-width: 11.69
+#| fig-height: 8.27
+#| fig-cap: "Graph g122: Left panel shows the full three-group partition. Right panels show days_absent_total at the exact one-day scale for Chronic (>=1 day missed because of a chronic condition; n=3,626) and Non-Chronic (>=1 day missed, none of them chronic; n=15,211). Both rows span days 1 to 63. Row scales are free."
+```
+
 ## Graph Family g2: Evaluating a Variable Set Against the Outcome Groups
 
 This family is an **illustration of a method**, not a set of substantive findings.

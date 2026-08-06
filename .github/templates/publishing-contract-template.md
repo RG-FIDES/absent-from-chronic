@@ -8,6 +8,11 @@ Key principle: protocols classify pages in the edited site, not files in the rep
 
 Canonical taxonomy note: this template records **protocol and mode assignments**. Output type labels used in reporting (VERBATIM, REDIRECT, ADAPTED, COMPOSED) are derived via the designated source-of-truth mapping in `.github/instructions/publishing-rules.instructions.md` (Section "Taxonomy and Mapping Registry").
 
+Each prose-bearing page also declares its next approved **Revision Mode**. The
+contract governs provenance, constraints, and operations; the existing file in
+`content/` remains the authoritative prose baseline. Do not copy human-edited
+prose back into the contract.
+
 ---
 
 ## Maturity Requirements
@@ -110,6 +115,7 @@ The index page is listed first but is NOT added to the navbar — it is the home
 
 ### index (Home Page)
 - **Protocol**: Narrative Bridge
+- **Revision Mode**: INITIALIZE
 - **Intent**: [Orient the visitor; establish credibility; invite exploration]
 - **Goal**: Home page — the first thing a visitor sees
 - **Spirit**: [Professional but approachable; visuals lead]
@@ -119,6 +125,7 @@ The index page is listed first but is NOT added to the navbar — it is the home
 
 #### Mission
 - **Protocol**: Direct Line (VERBATIM)
+- **Revision Mode**: INITIALIZE
 - **Source**: ./ai/project/mission.md
 - **source_sha256**: [optional hash snapshot of Source at contract time]
 
@@ -141,6 +148,7 @@ The index page is listed first but is NOT added to the navbar — it is the home
 
 #### Pipeline Guide
 - **Protocol**: Technical Bridge
+- **Revision Mode**: INITIALIZE
 - **Source**: ./manipulation/pipeline.md
 - **source_sha256**: [optional hash snapshot of Source at contract time]
 - **allowed_transforms**: [link_rewrite, shortcode_injection, sanitize, extension_promotion, frontmatter_add]
@@ -171,6 +179,7 @@ The index page is listed first but is NOT added to the navbar — it is the home
 
 #### Site Map
 - **Protocol**: Narrative Bridge
+- **Revision Mode**: INITIALIZE
 - **Intent**: Help visitors navigate the site and understand what each section contains. Must include a **Output Types** table (defining VERBATIM, COMPOSED, ADAPTED, REDIRECT) and a **Navigation Structure** ASCII tree annotating every page with its output type and source provenance.
 - **Goal**: Site map — an oriented index of all pages
 - **Spirit**: Concise, functional
@@ -221,6 +230,11 @@ journal
 | Website Name | Yes | Interviewer | Display title for the site |
 | Purpose | Yes | Interviewer + Human | Goal and audience |
 | Navigation | Yes | Interviewer + Human | Sections with pages, each assigned a protocol |
+| Revision Mode | Prose-bearing pages | Interviewer + Human | `INITIALIZE`, `PRESERVE`, `REVISE_IN_PLACE`, or `REFRESH_FROM_RAW` |
+| Edited Page | Existing revised pages | Interviewer | Path to the authoritative EDITED baseline in `content/` |
+| edited_sha256 | `REVISE_IN_PLACE` or `REFRESH_FROM_RAW` | Interviewer | Optimistic lock computed when the operation is approved |
+| Revision Delta | `REVISE_IN_PLACE` | Interviewer + Human | Bounded changes permitted; everything else is preserved |
+| Replacement Approval | `REFRESH_FROM_RAW` | Human | Explicit permission to replace existing EDITED prose |
 | Exclusions | Yes | Interviewer | Patterns to skip during content discovery |
 | Theme | No | Interviewer + Human | Bootswatch theme (default: cosmo) |
 | Footer | No | Interviewer + Human | Footer text |
@@ -244,10 +258,25 @@ Designated source note: Protocol, Mode, and Output Type canonical definitions an
 
 Each page must be assigned exactly one protocol. However, the same **raw file** can serve as source material for multiple edited pages, each under a different protocol.
 
+### Revision Modes
+
+- **INITIALIZE**: Create a page only when its EDITED path does not exist.
+- **PRESERVE**: Keep existing EDITED prose byte-identical. This is the default
+  for every existing page when the field is omitted.
+- **REVISE_IN_PLACE**: Read the existing EDITED page as the status quo and apply
+  only the stated Revision Delta. Requires **Edited Page** and
+  **edited_sha256**.
+- **REFRESH_FROM_RAW**: Replace the existing draft from RAW. Requires **Edited
+  Page**, **edited_sha256**, and explicit **Replacement Approval**.
+
+When a human edit makes the assigned protocol inaccurate, revise the protocol
+before the Writer runs. A modified VERBATIM body is ADAPTED only for permitted
+non-editorial presentation changes; substantive human wording is COMPOSED.
+
 ### Direct Line (VERBATIM)
 
 - **Source**: Required. Path to the repo `.md` or `.qmd` file.
-- **source_sha256**: Optional but recommended. If supplied, Writer verifies source hash matches or re-assembles page.
+- **source_sha256**: Optional but recommended. If supplied, Writer reports source drift; it does not overwrite an existing EDITED page without an approved revision mode.
 - The Writer morphs the source to `.qmd`: prepends YAML frontmatter (`title:` derived from first `#` heading), preserves all body content exactly. No editorial changes.
 - Renders to `.html` via standard Quarto processing.
 
@@ -260,7 +289,7 @@ Each page must be assigned exactly one protocol. However, the same **raw file** 
 ### Technical Bridge
 
 - **Source**: Required. Path to the repo file.
-- **source_sha256**: Optional but recommended. If supplied, Writer verifies source hash matches or re-assembles page.
+- **source_sha256**: Optional but recommended. If supplied, Writer reports source drift; it does not overwrite an existing EDITED page without an approved revision mode.
 - **allowed_transforms**: Optional but recommended. If supplied, Writer must reject transforms not listed.
 - **Transforms**: Required. List of modifications to apply (link rewriting, shortcode injection, sanitization, etc.).
 

@@ -114,6 +114,7 @@ Delete this section if empty.}
 | Upstream EDAs | Report only | Human | Explicit list of source EDAs |
 | Scope Boundaries | Recommended | Human | Prevents scope creep |
 | Notes | Optional | Human | Free-form working notes |
+| Active Revision | During protected revision only | Human + Composer | One-shot QMD/R baseline hashes and bounded Revision Delta |
 
 ## Status Lifecycle
 
@@ -128,7 +129,28 @@ draft → active → complete
 ## Conventions
 
 - The contract is a **living document** — update it as scope evolves
+- The existing `.qmd` is the authoritative prose baseline; align stale contract
+  language to it rather than regenerating it from this brief
 - Research questions drive graph families; graph families drive `.R` chunks
 - If a research question is dropped, mark it ~~strikethrough~~ rather than deleting
 - The contract lives alongside the report at `analysis/{target}/report-contract.prompt.md`
 - The Composing Orchestra agent reads this file to understand report context when continuing work
+
+## Optional Active Revision Block
+
+Use only while `/revise-analysis-page` is executing:
+
+```markdown
+## Active Revision
+
+- **Mode**: REVISE_IN_PLACE
+- **Analysis Page**: analysis/{target}/{name}.qmd
+- **qmd_sha256**: {pre-write QMD hash}
+- **R Script**: analysis/{target}/{name}.R
+- **r_sha256**: {pre-write R hash}
+- **Revision Delta**: {bounded permitted changes}
+```
+
+After successful validation, replace this block with a concise revision-history
+entry containing baseline hashes, resulting hashes, and validation status. Do
+not replay a consumed revision.

@@ -34,7 +34,11 @@ If the target directory already exists:
 
 - List its contents
 - Ask: "Directory `analysis/{target}/` already exists with these files. Should I continue developing this report, or create a new one?"
-- If continuing: read `report-contract.prompt.md` and resume from Phase 1 or Phase 2
+- If continuing broad analytical development: read the existing QMD first,
+  then the contract and R script, and resume from Phase 1 or Phase 2
+- If the human requests a bounded change to the existing QMD, stop this
+  bootstrap workflow and use `/revise-analysis-page <page> [revision request]`
+  so later human edits are hash-protected and preserved
 
 ### Step 3b: Check Data Primer Prerequisite *(EDA and Report only)*
 

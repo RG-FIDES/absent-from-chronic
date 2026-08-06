@@ -80,9 +80,79 @@ In other words: protocol-mode assignment is the planning/execution language, whi
 
 ## 1. General Principles
 
-### Self-Containment Rule
+### Editorial Closure And Asset Closure
 
-At the conclusion of assembly, the `content/` folder must be fully autonomous. All images, data artifacts, and includes must be co-located. No relative paths may point outside this folder.
+At the conclusion of assembly, `content/` is the human-reviewable EDITED state.
+All audience-facing prose for VERBATIM, ADAPTED, and COMPOSED pages must exist
+there in its final form. Rendering and hooks must not author, summarize, or
+editorially revise that prose after this checkpoint.
+
+For those prose-bearing pages, all referenced images, data artifacts, and
+includes must also be co-located within `content/`; no relative asset path may
+point outside it.
+
+REDIRECT pages are the declared exception to asset closure in `content/`. Their
+EDITED artifact is a reviewable transit stub, while their immutable HTML target
+or bundle remains in RAW and is copied mechanically to PRINTED by a registered
+hook. The contract must identify the source target or bundle and its exact
+PRINTED destination. The hook must not change its content.
+
+At the conclusion of printing, `_site/` must be deployment-self-contained. It
+must not depend on files outside `_site/`, including for REDIRECT targets.
+
+### Durable Draft Rule
+
+Once a prose-bearing page exists in `content/`, it is a durable editorial
+artifact, not a disposable generated file. Human edits are presumed intentional
+and become the status quo for future work. The Writer must never replace an
+existing page merely because its RAW inputs or contract changed.
+
+Each prose-bearing page contract must declare one revision mode:
+
+| Revision mode | Existing page | Writer action |
+| --- | --- | --- |
+| `INITIALIZE` | Must not exist | Create the first EDITED draft from RAW or a brief |
+| `PRESERVE` | Required | Leave prose byte-identical; update only separately contracted assets or configuration |
+| `REVISE_IN_PLACE` | Required | Use the existing EDITED page as the baseline and apply only the stated revision delta |
+| `REFRESH_FROM_RAW` | Optional | Rebuild from RAW only after explicit human approval that EDITED prose may be replaced |
+
+`REVISE_IN_PLACE` and `REFRESH_FROM_RAW` contracts must include
+`edited_sha256`, computed from the existing EDITED page when the revision is
+approved. Before writing, the Writer must verify that hash. A mismatch means the
+page changed after approval; stop that page and request reconciliation rather
+than choosing which version wins.
+
+This hash is a one-shot precondition, not the expected post-revision hash. After
+a successful write, record both the matched baseline hash and the resulting page
+hash in `FIDELITY_REPORT.md`. The revision operation is then consumed: before a
+later Writer run, change its mode to `PRESERVE` or have the Interviewer approve
+a new operation against the new baseline. Replaying a consumed operation must
+not apply the same delta twice.
+
+For `REVISE_IN_PLACE`, the contract must also include a bounded **Revision
+Delta** describing what may change. Unmentioned prose, emphasis, examples,
+links, and structure must be preserved. The Writer edits the existing file; it
+must not regenerate the page from its RAW inputs.
+
+Human edits can change a page's protocol identity:
+
+- A VERBATIM body ceases to be VERBATIM after any human body edit. Purely
+   presentational, non-editorial changes may be reclassified as ADAPTED and
+   logged; substantive wording changes require COMPOSED.
+- An ADAPTED page remains ADAPTED only while edits preserve source meaning and
+   fit its allowed transform list. Editorial synthesis requires COMPOSED.
+- A COMPOSED page remains COMPOSED. Its existing EDITED draft, including human
+   revisions, is the authoritative baseline for later agentic revision.
+
+The publishing contract records provenance, constraints, and the next approved
+operation. It is not a canonical copy of page prose. Human edits belong in the
+EDITED page itself; durable intent that should guide later revisions also
+belongs in the frontend `README.md` intent log.
+
+For a user-initiated bounded revision to one existing EDITED page, invoke
+`/revise-frontend-page <frontend-id> <page> [revision request]`. The skill owns
+page resolution, baseline hashing, Revision Delta scoping, and in-place
+validation; broad structural changes remain with the Publishing Interviewer.
 
 ### Source File Integrity
 
@@ -226,9 +296,14 @@ For content that doesn't exist in the repo — or that synthesizes multiple sour
 - Read the specified input sources from the repo
 - Author the page content following the brief
 - **Epistemological grounding**: Every factual claim must trace to a specific Raw source. When making claims about data or results, reference which file supports it. Do not hallucinate data results not found in the source files.
-- If a COMPOSED page already exists and the page contract is unchanged, preserve the existing draft and do not rewrite it.
-- If a COMPOSED page already exists and the page contract has changed, the human must choose whether to continue from the existing draft or start from scratch.
-- In the contract-changed case, the existing draft may inform the new draft, but it is not silently overwritten.
+- If a COMPOSED page already exists, apply its declared revision mode. Default
+   to `PRESERVE` when the mode is absent; never infer permission to rewrite.
+- Under `REVISE_IN_PLACE`, read the existing EDITED page first and apply only
+   the approved Revision Delta. RAW inputs ground factual changes but do not
+   replace the draft.
+- Starting over requires `REFRESH_FROM_RAW`, explicit human approval, and a
+   matching `edited_sha256`. The existing draft may inform the replacement, but
+   it is never silently overwritten.
 
 ### 4b. Index / Landing Page
 
@@ -433,7 +508,7 @@ Hooks are a **first-class pattern**, not workarounds.
 
 - REDIRECTED pages whose HTML targets live outside `content/`
 - Images or assets that cannot be pre-resolved at assembly time
-- Dynamic content generation (e.g., mermaid diagram injection from source files)
+- Deterministic technical generation that does not author or revise page prose
 
 ### Implementation
 
@@ -444,15 +519,18 @@ Hooks are a **first-class pattern**, not workarounds.
    ```r
    # Purpose: [what this hook does]
    # Registered as: [pre-render | post-render]
-   # Why needed: [why the self-containment rule doesn't cover this case]
+   # Why needed: [why the EDITED asset-closure rule permits this case]
    ```
+
+Hooks must not create or revise ADAPTED or COMPOSED prose after the human-review
+checkpoint. Any such prose belongs in `content/` before rendering.
 
 ### Established Patterns
 
-| Script | Hook | Purpose |
+| Script | Stage | Purpose |
 |---|---|---|
-| `prep-pipeline-qmd.R` | pre-render | Generate `pipeline.qmd` from `manipulation/pipeline.md`, inject mermaid include |
-| `copy-analysis-html.R` | post-render | Copy redirect target HTMLs into `_site/`, mirror README images |
+| `prep-pipeline-qmd.R` | assembly, before review | Materialize an ADAPTED `pipeline.qmd` and its mermaid include in `content/` |
+| `copy-analysis-html.R` | post-render hook | Copy contracted REDIRECT targets into `_site/` |
 
 ---
 
@@ -512,7 +590,14 @@ After reconciliation, produce `_frontend-N/FIDELITY_REPORT.md` with protocol-spe
 - **REDIRECT**: target existence and `_site/` placement checks
 - **ADAPTED**: whitelist transform compliance plus `TRANSFORM_LOG.md` coverage
 - **COMPOSED**: brief-field completeness and source-grounding verification
-- **SOURCE_HASH** (when provided in contract): source file hash equals `source_sha256`; mismatches must be marked `fail` until page is re-assembled
+- **SOURCE_HASH** (when provided in contract): report whether the source file
+   hash equals `source_sha256`; mismatch records RAW drift and requires an
+   explicit revision decision, not automatic reassembly
+- **EDITED_BASELINE** (`REVISE_IN_PLACE` or `REFRESH_FROM_RAW`): record whether
+   the pre-write EDITED page hash equaled `edited_sha256`; mismatch must be
+   marked `fail` and no write may occur
+- **EDITED_RESULT** (after a successful revision): record the resulting EDITED
+   page hash and mark the approved operation consumed
 
 Each check must be labeled `pass`, `warn`, or `fail`, with remediation notes for non-pass items.
 
@@ -525,6 +610,8 @@ The Writer must execute `_frontend-N/scripts/audit-fidelity.R` as the final vali
 ## 10. Sync Behavior
 
 - Re-resolve all file references on every Writer run
-- If source files changed since the last run, update corresponding files in `content/`
+- If source files changed since the last run, flag affected durable drafts. Do
+   not update their prose unless the page contract explicitly selects
+   `REVISE_IN_PLACE` or `REFRESH_FROM_RAW`.
 - If new matching files appear, add them during the same run
 - Always overwrite `_quarto.yml` from the contract (the contract is the source of truth)

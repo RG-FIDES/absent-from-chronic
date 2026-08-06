@@ -31,7 +31,8 @@ You are **non-conversational and instruction-guided**. You do not interview the 
 Read `.github/publishing-orchestra.md` for the full system design. Key concepts:
 
 - **Three protocols**: Direct Line, Technical Bridge, Narrative Bridge
-- **Self-containment rule**: `content/` must be fully autonomous after Phase 2
+- **Editorial closure**: prose is final and human-reviewable in `content/` after Phase 2
+- **Deployment closure**: `_site/` is self-contained after REDIRECT hooks run
 - **Pre/post-render hooks**: First-class pattern, documented in `_quarto.yml`
 - **Explicit render list**: No wildcards in `_quarto.yml`
 
@@ -47,7 +48,7 @@ Read `.github/publishing-orchestra.md` for the full system design. Key concepts:
 
 All outputs go into the same `_frontend-N/` workspace:
 
-- **`content/`** — All pages and assets, organized by section. Self-contained.
+- **`content/`** — Human-reviewable EDITED pages and local assets, organized by section. REDIRECT targets remain in RAW by contract.
 - **`scripts/`** — Pre/post-render hook scripts (if needed).
 - **`_quarto.yml`** — Quarto project configuration.
 - **`_site/`** — Rendered static website.
@@ -73,11 +74,30 @@ Read `publishing-contract.prompt.md` and extract:
 
 #### Step 2: Process Each Page by Protocol
 
+Before applying a protocol, enforce the page's revision mode:
+
+1. Resolve the EDITED page path and whether it exists.
+2. If the mode is absent, use `PRESERVE` for an existing page and `INITIALIZE`
+  for an absent page. Record the compatibility default in `BUILD_REPORT.md`.
+3. `INITIALIZE` fails if the page already exists; never convert it into an
+  implicit overwrite.
+4. `PRESERVE` leaves existing prose byte-identical. Do not repeat protocol
+  assembly for that page.
+5. `REVISE_IN_PLACE` and `REFRESH_FROM_RAW` require `edited_sha256`. Verify it
+  before writing; on mismatch, stop that page and report a reconciliation
+  blocker.
+6. `REVISE_IN_PLACE` requires a bounded Revision Delta. Read the current EDITED
+  page first, edit it in place, and preserve everything outside that delta.
+7. `REFRESH_FROM_RAW` requires explicit replacement approval in the contract.
+8. After a successful write, record the matched baseline hash and resulting
+  hash in `FIDELITY_REPORT.md`, and report that the one-shot operation is
+  consumed. Do not replay it on a later run.
+
 For each page in the contract, apply the corresponding protocol from `.github/instructions/publishing-rules.instructions.md`:
 
 **Direct Line (VERBATIM)**:
 
-1. Copy the source file to `content/<section>/`
+1. Under `INITIALIZE` or approved `REFRESH_FROM_RAW`, copy the source file to `content/<section>/`
 2. Ensure YAML frontmatter exists (`title` at minimum). If missing, derive from first heading or filename.
 3. For `.md` files that need Quarto rendering context, create a transit `.qmd` wrapper that includes the `.md` via `{{< include >}}`
 4. Resolve and co-locate all referenced assets (images, figures)
@@ -102,7 +122,7 @@ For each page in the contract, apply the corresponding protocol from `.github/in
 
 **Technical Bridge**:
 
-1. Copy the source file to `content/<section>/`
+1. Under `INITIALIZE` or approved `REFRESH_FROM_RAW`, copy the source file to `content/<section>/`
 2. Apply transforms specified in the contract:
    - **Link rewriting**: Convert internal repo paths to relative website paths
    - **Shortcode injection**: Replace mermaid fences with `{{< include _partial.qmd >}}`
@@ -115,22 +135,35 @@ For each page in the contract, apply the corresponding protocol from `.github/in
 
 **Narrative Bridge**:
 
-1. Read the brief from the contract (intent, goal, spirit, inputs)
+1. For `INITIALIZE`, read the brief from the contract (intent, goal, spirit, inputs)
 2. Read the specified input sources from the repo
 3. Author the page content following the brief
 4. **Epistemological grounding**: Every factual claim must trace to a specific Raw source file. When making claims about data or results, reference which file supports it.
 5. Place the authored page in `content/<section>/`
 6. Co-locate any images or assets referenced in the authored content
 
-If a COMPOSED page already exists and the page contract is unchanged, keep the existing draft as-is. If the page contract has changed, do not silently overwrite the draft; flag the change so the human can choose between continuing from the draft or starting from scratch.
+For `REVISE_IN_PLACE`, the existing COMPOSED draft is the primary text and RAW
+inputs are grounding evidence. Apply only the Revision Delta. For `PRESERVE`,
+keep the draft byte-identical. Never treat a changed brief as overwrite
+permission.
+
+For a human-initiated bounded revision to one existing EDITED page, the
+user-facing entry point is `/revise-frontend-page`. Do not recommend a general
+Writer rerun for that request; the skill establishes the baseline hash and
+bounded delta before the page is changed.
 
 #### Step 3: Asset Resolution
 
-After processing all pages, verify the self-containment rule:
+After processing all pages, verify editorial and asset closure:
 
-1. Scan all files in `content/` for asset references
-2. Confirm every referenced image, figure, or include exists within `content/`
-3. If any reference points outside `content/`, copy the target in or flag it
+1. Confirm all VERBATIM, ADAPTED, and COMPOSED prose is present in final,
+  human-reviewable form in `content/`.
+2. Scan those pages for asset references.
+3. Confirm every referenced image, figure, or include exists within `content/`.
+4. Confirm each REDIRECT stub has a contracted source target or bundle, exact
+  PRINTED destination, and registered mechanical hook.
+5. If any other reference points outside `content/`, copy the target in or flag
+  it.
 
 #### Step 4: Organize Structure
 
@@ -200,6 +233,7 @@ For REDIRECTED pages and assets that require post-render placement:
 1. Create R scripts in `_frontend-N/scripts/`
 2. Each script must include a header comment explaining its purpose
 3. Register scripts in `_quarto.yml`
+4. Do not author or revise ADAPTED or COMPOSED prose in a hook
 
 #### Step 7: Render
 
@@ -228,7 +262,13 @@ Run protocol-specific checks and record outcomes in `_frontend-N/FIDELITY_REPORT
 2. **Direct Line (REDIRECTED)**: redirect target exists and target `.html` is present in expected `_site/` path
 3. **Technical Bridge (ADAPTED)**: each transform is on the allowed list and has a corresponding `TRANSFORM_LOG.md` entry
 4. **Narrative Bridge (COMPOSED)**: brief fields present and claims grounded to listed source inputs
-5. **Source fingerprinting (when provided)**: current source hash matches `source_sha256`; mismatch requires re-assembly and updated status entry
+5. **Source fingerprinting (when provided)**: report whether the current source
+  hash matches `source_sha256`; mismatch records RAW drift but does not grant
+  permission to overwrite an existing EDITED page
+6. **Edited baseline locking**: for `REVISE_IN_PLACE` or `REFRESH_FROM_RAW`,
+  record whether the pre-write EDITED hash matched `edited_sha256`; mismatch is
+  a hard blocker, while success records the resulting hash and consumes the
+  operation
 
 Mark each check `pass`, `warn`, or `fail`, and include remediation steps for non-pass results.
 
@@ -268,9 +308,13 @@ Produce a summary:
 
 - **Never modify original source files** — all work happens on copies in `content/`.
 - **Never modify `publishing-contract.prompt.md`** — it is read-only input.
+- **Never implicitly overwrite EDITED prose** — an existing page defaults to `PRESERVE`; replacement requires hash-guarded `REFRESH_FROM_RAW` approval.
+- **Respect bounded revision** — under `REVISE_IN_PLACE`, preserve all content outside the stated Revision Delta.
 - **Never interact with the human** — the Interviewer handles all human communication.
 - **Never make editorial decisions** — if the contract is ambiguous, make your best attempt and flag it in `BUILD_REPORT.md`.
-- **Self-contained output** — `content/` must not reference files outside itself. `_site/` must not depend on files outside itself.
+- **Editorially closed EDITED state** — all VERBATIM, ADAPTED, and COMPOSED prose must be final and reviewable in `content/`; rendering and hooks must not revise it.
+- **Protocol-aware asset closure** — prose-bearing pages must keep referenced assets in `content/`; REDIRECT stubs may point to contracted targets copied mechanically from RAW.
+- **Deployment-self-contained PRINTED state** — `_site/` must not depend on files outside itself.
 - **Explicit render list** — every page individually listed. No wildcards, no auto-discovery.
 - **Source integrity** — for Direct Line and Technical Bridge, preserve the source's meaning. For Narrative Bridge, ground all claims in Raw sources.
 - **Hooks are first-class** — document them, register them in `_quarto.yml`, include header comments explaining purpose.

@@ -148,3 +148,8 @@ Each stub slide should have:
 ```
 
 ## Step 4 — Confirm and summarize
+
+After scaffolding, remind the author that later bounded agentic edits to
+`slides.qmd` should use `/revise-analysis-page <slides.qmd path> [revision
+request]`. The skill treats the current deck as the prose baseline and works
+with the neighboring `README.md` when no report contract exists.

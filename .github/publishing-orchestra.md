@@ -25,10 +25,21 @@
 │   └── publishing-rules.instructions.md
 ├── prompts/
 │   ├── publishing-new.prompt.md
+│   ├── publishing-export-site-pdf.prompt.md
 │   ├── publishing-validate.prompt.md
 │   └── publishing-write.prompt.md
 ├── skills/
-│   └── publishing-fidelity-audit/
+│   ├── export-frontend-site-pdfs/
+│   │   ├── SKILL.md
+│   │   └── scripts/
+│   │       └── export-frontend-site-pdfs.R
+│   ├── publishing-fidelity-audit/
+│   │   └── SKILL.md
+│   ├── revise-frontend-page/
+│   │   ├── SKILL.md
+│   │   └── scripts/
+│   │       └── inspect-edited-page.ps1
+│   └── update-frontend/
 │       └── SKILL.md
 └── templates/
     ├── audit-fidelity-template.R
@@ -60,11 +71,29 @@ The repository at a point in time. Contains everything: working drafts, analyses
 
 ### Edited
 
-Content curated by a human (via `publishing-contract.prompt.md`) and assembled by the Writer agent into `_frontend-N/content/`. Self-contained, normalized, ready for Quarto rendering. Every page in `content/` follows exactly one of three protocols (see Writing Protocols below). The protocols classify pages in the Edited state — not files in Raw. Raw files are source material; the protocol defines how each edited page gets constructed.
+The human-reviewable editorial checkpoint in `_frontend-N/content/`. Every
+audience-facing prose payload is present in its final form: source-authored and
+unchanged (VERBATIM), source-authored with non-editorial technical adaptations
+(ADAPTED), or agent-authored from grounded inputs (COMPOSED). This is where a
+human catches, revises, and approves agent-written prose before printing.
+Rendering must not make further editorial decisions.
+
+A REDIRECT page is different: its EDITED artifact is a reviewable transit stub,
+not a duplicate of the standalone RAW report. A declared mechanical hook copies
+that immutable report or bundle into PRINTED. Thus `content/` is editorially
+closed, but REDIRECT targets are exempt from asset co-location there.
+
+Every page in `content/` follows exactly one of three protocols (see Writing
+Protocols below). The protocols classify pages in the Edited state, not files
+in Raw. Raw files are source material; the protocol defines how each edited page
+gets constructed.
 
 ### Printed
 
-The rendered static website in `_frontend-N/_site/`. Output of `quarto render` applied to the Edited state. Browseable, portable, self-contained. Can be opened via `file://` without a local server.
+The deployment-self-contained static website in `_frontend-N/_site/`. It is the
+mechanical output of `quarto render` plus declared hooks applied to the approved
+Edited state and contracted REDIRECT targets. It must not depend on files
+outside `_site/` and can be opened via `file://` without a local server.
 
 ### The Two Transitions
 
@@ -165,7 +194,11 @@ Each Interviewer session appends a timestamped intent update section to preserve
 - **Technical Bridge** pages → copy source, apply modifications per rules
 - **Narrative Bridge** pages → author new content per brief + instruction rules
 
-**Self-containment rule**: At the end of Phase 2, `content/` is fully self-contained. All images, figures, and assets are co-located. No relative paths may point outside this folder.
+**Editorial closure rule**: At the end of Phase 2, all VERBATIM, ADAPTED, and
+COMPOSED prose is final and human-reviewable in `content/`. Their referenced
+assets are co-located there. REDIRECT pages contain reviewable stubs; their
+contracted targets remain in RAW until a mechanical hook copies them into
+PRINTED. At the end of Phase 3, `_site/` is fully deployment-self-contained.
 
 **Output**: `_frontend-N/content/` — all pages and assets, organized by section.
 
@@ -409,7 +442,10 @@ The single contract file between human editorial intent and mechanical execution
 
 V2 discovered hooks organically and treated them as workarounds. V4 gives them first-class status.
 
-**When hooks are needed**: When the self-containment rule has a legitimate exception — typically REDIRECTED pages whose HTML targets live outside `content/`.
+**When hooks are needed**: For a declared asset-closure boundary, typically
+REDIRECTED pages whose immutable HTML targets live outside `content/`. Hooks may
+copy or technically prepare contracted artifacts, but they may not author or
+revise ADAPTED or COMPOSED prose after the EDITED checkpoint.
 
 **How they work**:
 
@@ -417,12 +453,12 @@ V2 discovered hooks organically and treated them as workarounds. V4 gives them f
 - Writer registers them in `_quarto.yml` under `project.pre-render` / `project.post-render`
 - Each script includes a header comment explaining what it does and why
 
-**Established hook patterns** (from `_frontend-1`):
+**Established script patterns**:
 
-| Script | Hook | Purpose |
+| Script | Stage | Purpose |
 | --- | --- | --- |
-| `prep-pipeline-qmd.R` | pre-render | Generates `pipeline.qmd` from `manipulation/pipeline.md`, injecting mermaid include |
-| `copy-analysis-html.R` | post-render | Copies redirect target HTMLs into `_site/`, mirrors README images |
+| `prep-pipeline-qmd.R` | assembly, before review | Materializes an ADAPTED `pipeline.qmd` and its mermaid include in `content/` |
+| `copy-analysis-html.R` | post-render hook | Copies contracted REDIRECT targets into `_site/` |
 
 ---
 
@@ -504,8 +540,15 @@ If any mandatory gate fails, the Writer marks the run as failed in `FIDELITY_REP
 1. Writer runs `_frontend-N/scripts/audit-fidelity.R` after assembly and render reconciliation.
 2. Audit script writes `_frontend-N/FIDELITY_REPORT.md` with per-page and per-protocol statuses.
 3. Writer must not report success when report status is `fail`.
-4. If a page defines `source_sha256` and the current source hash differs, that page must be re-assembled and marked as updated in `FIDELITY_REPORT.md`.
+4. If a page defines `source_sha256` and the current source hash differs, mark
+    source drift in `FIDELITY_REPORT.md`. Do not overwrite existing EDITED prose
+    until the contract selects an explicit revision mode.
 5. If a Technical Bridge page defines `allowed_transforms`, any transform outside that list is a fidelity failure.
+6. Before `REVISE_IN_PLACE` or `REFRESH_FROM_RAW`, verify `edited_sha256` against
+    the current EDITED page. A mismatch is a hard reconciliation blocker.
+7. After a successful revision, record the matched baseline and resulting hash
+    in `FIDELITY_REPORT.md`. The operation is one-shot and must not be replayed;
+    set the next contract mode to `PRESERVE` or approve a new revision.
 
 ---
 
@@ -516,15 +559,26 @@ After reviewing `_site/`, the human can re-enter at multiple points:
 | Loop | Entry point | Re-runs from | When to use |
 | --- | --- | --- | --- |
 | **A — Re-plan** | Update `_frontend-N/README.md` intent section (or continue chat with Interviewer) | Phase 1 | Structural changes: add sections, change audience, rethink navigation |
-| **B — Re-assemble** | Edit `publishing-contract.prompt.md` | Phase 2 | Content changes: swap a protocol, adjust a brief, add/remove pages |
+| **B — Revise draft** | Ask Interviewer for `REVISE_IN_PLACE` with a bounded delta | Phase 2 | Agentically edit an existing page while preserving human work |
 | **C — Micro-edit** | Edit files in `content/` directly | Phase 3 (render only) | Fine-tuning: fix a typo, adjust wording, tweak CSS |
 | **D — Conversational** | Talk to Interviewer agent in chat | Agent determines appropriate loop | Most common in practice |
+| **E — Replace draft** | Explicitly approve `REFRESH_FROM_RAW` | Phase 2 | Intentionally discard or rebuild an existing EDITED page |
+
+### Durable Draft Re-Entry
+
+After a human edits `content/page-1.qmd`, that file is the status quo. On a
+later agentic pass, the Interviewer reads it first, records durable intent in
+the frontend `README.md`, aligns the page protocol with its actual content, and
+writes a `REVISE_IN_PLACE` operation containing its hash and a bounded Revision
+Delta. The Writer then patches that file rather than regenerating it. Unstated
+content is preserved. A concurrent human edit changes the hash and safely stops
+the operation for reconciliation.
 
 ---
 
 ## File Inventory
 
-### Framework Files (7)
+### Framework Files
 
 ```text
 .github/
@@ -538,8 +592,16 @@ After reviewing `_site/`, the human can re-enter at multiple points:
 │   └── publishing-contract-template.md          ← Schema for publishing-contract.prompt.md
 ├── copilot/
 │   └── publishing-orchestra-SKILL.md            ← VS Code skill for discoverability
-└── prompts/
-    └── publishing-new.prompt.md                 ← Bootstrap new frontend workspace
+├── prompts/
+│   ├── publishing-new.prompt.md                 ← Bootstrap new frontend workspace
+│   ├── publishing-export-site-pdf.prompt.md     ← Export rendered pages to PDF
+│   ├── publishing-validate.prompt.md            ← Run fidelity validation
+│   └── publishing-write.prompt.md               ← Launch Writer for approved operations
+└── skills/
+    ├── export-frontend-site-pdfs/                ← Export PRINTED pages to PDF
+    ├── publishing-fidelity-audit/                ← Diagnose protocol drift
+    ├── revise-frontend-page/                     ← Guarded in-place page revision
+    └── update-frontend/                          ← Propagate RAW source changes
 ```
 
 ### Historical Files (preserved, not active)
@@ -556,7 +618,7 @@ After reviewing `_site/`, the human can re-enter at multiple points:
 _frontend-N/                           EXECUTION WORKSPACE (agent workspace)
 ├── README.md                         ← Canonical intent record (chat-derived; append-only sections)
 ├── publishing-contract.prompt.md     ← Confirmed contract (the one contract file)
-├── content/                   ← All pages + assets (self-contained)
+├── content/                          ← Human-reviewable EDITED pages + local assets
 │   ├── index.qmd                    ← Narrative Bridge (home page; not in navbar)
 │   ├── _pipeline-diagram.qmd        ← Shared partial (mermaid include)
 │   ├── project/
@@ -639,7 +701,7 @@ _frontend-N/                           EXECUTION WORKSPACE (agent workspace)
 | Aspect | V3 | V4 |
 | --- | --- | --- |
 | Agents | 4 (Orchestrator, PE, Editor, Printer) | 2 (Interviewer, Writer) |
-| Framework files | 14 | 7 |
+| Framework files | 14 | 19 project-agnostic files in the migration whitelist |
 | Contract files per frontend | 3 (`editor.prompt.md`, `printer.prompt.md`, `questions.prompt.md`) | 1 (`publishing-contract.prompt.md`) |
 | Intermediate build spec | `printer.prompt.md` (leaked, diverged) | None — `_quarto.yml` is the spec |
 | Content folder name | `content/` references remained in docs and agents | `content/` standardized across docs and agents |
@@ -649,7 +711,7 @@ _frontend-N/                           EXECUTION WORKSPACE (agent workspace)
 | Human intent preservation | `analysis/frontend-N/initial.prompt.md` gate + delta prompt files | `_frontend-N/README.md` as canonical intent record, updated from chat each cycle |
 | Instruction files | 4 separate (`publishing-content`, `publishing-analysis`, `publishing-manipulation`, `publishing-index`) | 1 merged (`publishing-rules.instructions.md`) |
 | Pre/post-render hooks | Workarounds | First-class documented pattern |
-| Self-containment | Not enforced (needed post-render fixups) | Mandatory rule for `content/` |
+| Closure | Post-render fixups were implicit | Editorial closure in `content/`; deployment closure in `_site/`; REDIRECT boundary declared |
 | Workflow descriptions | Duplicated 5+ times across files | Single source of truth (this design doc) |
 | Error handling | `questions.prompt.md` (blocker → stop → route to human) | `BUILD_REPORT.md` (best attempt, flag issues) |
 | Protocol validation | Advisory reconciliation only | Mandatory protocol-specific gates with `FIDELITY_REPORT.md` |
@@ -665,6 +727,7 @@ _frontend-N/                           EXECUTION WORKSPACE (agent workspace)
 | Bootstrap a new frontend workspace | `/publishing-new` |
 | Change what pages appear on the website | Edit `publishing-contract.prompt.md`, re-run Writer |
 | Re-run only the Write + Render step | `@publishing-writer` (assumes contract is current) |
+| Agentically revise one existing EDITED page | `/revise-frontend-page <ID> <page> [bounded change]` |
 | Add a second website for a different audience | `/publishing-new` — creates `_frontend-N/` with its own workspace |
 | Change how content is normalized | Edit `publishing-rules.instructions.md` |
 | Change the contract schema | Edit `publishing-contract-template.md` |

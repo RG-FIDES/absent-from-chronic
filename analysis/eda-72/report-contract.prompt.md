@@ -71,6 +71,7 @@ any variable set can be evaluated against the three groups.
 | g111 | Graph | The Chronic Component at the Same Three Scales | Repeat the g11 construction on `days_absent_chronic` (n = 3,626) to expose the 0-31 ceiling |
 | g12 | Graph | Days Absent by Outcome Group, Hybrid Scale | Compare Chronic and Non-Chronic groups on one common measure |
 | g121 | Graph | Two Measures on the Same Respondents | Count the Chronic Days group twice, by total and by chronic component, to show the subset relation |
+| g122 | Graph | Days Absent by Outcome Group, Raw Day Scale | Repeat g12 with no coarsening: one bar per reported day across the full 1-63 support |
 | g2 | Graph | Predisposition Composition: No Days and Chronic Days | Compare weighted within-group percentages |
 | g20 | Graph | Predisposition Composition Across All Outcome Groups | Add Non-Chronic Days using the outcome palette |
 | g21 | Graph | Chronic Minus No Days Composition Difference | Rank percentage-point contrasts by predictor level |
@@ -93,8 +94,8 @@ report's two subjects, and g3 is deliberately last because it is lookup material
 
 ## Output Format
 
-HTML with code folding and a table of contents. Graphs g11, g111, g12, g121, g2, g20,
-g21, g211, g212, g22, g23, g24, and g31 use A4 landscape dimensions
+HTML with code folding and a table of contents. Graphs g11, g111, g12, g121, g122, g2,
+g20, g21, g211, g212, g22, g23, g24, and g31 use A4 landscape dimensions
 (11.69 x 8.27 inches) for browser and print review. Graph g1 uses A4 width at reduced
 height (11.69 x 4.6). Graph g3 uses the compact 8.5 x 5.5 default.
 

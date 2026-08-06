@@ -19,6 +19,11 @@
 │   └── report-composition.instructions.md
 ├── prompts/
 │   └── composing-new.prompt.md
+├── skills/
+│   └── revise-analysis-page/
+│       ├── SKILL.md
+│       └── scripts/
+│           └── inspect-analysis-page.ps1
 └── templates/
     ├── composing-contract-template.md
     ├── composing-template.R
@@ -153,6 +158,13 @@ The agent and human collaborate to build the report:
 - Agent follows `eda-style-guide.md` conventions throughout
 - Agent can render intermediate versions for review
 
+For a bounded agentic revision to an existing human-edited QMD, invoke
+`/revise-analysis-page <page> [revision request]`. This protected re-entry path
+fingerprints the current QMD and paired R script, treats the QMD as the prose
+status quo, and preserves everything outside the stated Revision Delta. Use
+Report Composer directly for broad exploratory development rather than a
+specific page revision.
+
 ### Phase 3: Completion
 
 - Human activates the `ds_rail` entry in `flow.R` (uncomments the line)
@@ -171,6 +183,7 @@ The agent and human collaborate to build the report:
 | `agents/report-composer.agent.md` | Agent definition |
 | `instructions/report-composition.instructions.md` | Stable rules for `analysis/**` |
 | `prompts/composing-new.prompt.md` | Bootstrap prompt |
+| `skills/revise-analysis-page/SKILL.md` | Protected in-place revision of one existing analysis QMD |
 | `templates/composing-contract-template.md` | Contract schema |
 | `templates/composing-template.R` | Shared R template (EDA + Report) |
 | `templates/composing-template.qmd` | Shared Quarto template (EDA + Report) |

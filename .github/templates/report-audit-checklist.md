@@ -78,6 +78,9 @@ print(g2_plot)
   - [ ] Status appropriate (draft, active, or complete)
 - [ ] All research questions covered by artifacts in report
 - [ ] Dropped RQs marked ~~strikethrough~~ in contract
+- [ ] If `/revise-analysis-page` was used, its bounded Revision Delta is
+  consumed, baseline/result hashes are recorded, and content outside the delta
+  was preserved
 
 ## Part 6: Data Context Verification
 

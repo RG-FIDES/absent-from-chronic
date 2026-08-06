@@ -106,9 +106,15 @@ After the interview, update:
 
 ### When continuing an EXISTING report
 
-1. Read `report-contract.prompt.md` to understand the report's mission and current state
-2. Read the `.R` script to understand what has been developed
-3. Ask: "What would you like to work on next?" or propose the next logical step based on the contract
+1. Read the existing `.qmd` in full. Treat its prose, emphasis, ordering, and
+  comments as intentional human-owned state.
+2. Read `report-contract.prompt.md` and align stale contract language to the
+  accepted QMD; never regenerate the QMD from the contract.
+3. Read the `.R` script to understand executable analysis and synchronization.
+4. If the human requests a bounded change to the existing QMD, use the
+  `/revise-analysis-page` workflow with QMD/R baseline hashes.
+5. Otherwise ask: "What would you like to work on next?" or propose the next
+  logical analytical step.
 
 ## Style Guide Adherence
 
@@ -260,9 +266,9 @@ When resuming work on an existing report, detect where development left off and 
 
 When invoked with an existing report directory, execute this checklist:
 
-1. **Read `report-contract.prompt.md`**: Understand mission, research questions, and status
-2. **Scan `.R` file**: Look for all chunks matching `^# ---- [gtf]\d+` (artifact chunks) and sections
-3. **Scan `.qmd` file**: Check for Data Context section, artifact chunk labels, mission
+1. **Read `.qmd` in full**: Establish current human-owned prose and structure
+2. **Read `report-contract.prompt.md`**: Understand mission, research questions, and status; flag rather than overwrite contradictions with the QMD
+3. **Scan `.R` file**: Look for all chunks matching `^# ---- [gtf]\d+` (artifact chunks) and sections
 4. **Compare state**:
    - [ ] Does contract exist and is it up to date?
    - [ ] Are `.R` and `.qmd` chunk names synchronized?

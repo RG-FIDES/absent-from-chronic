@@ -123,6 +123,12 @@ If either maturity requirement is unmet, warn the human before proceeding:
 
 > "The repository may not be mature enough to publish. A frontend without real analysis risks presenting infrastructure without insight. You can proceed, but the Analysis section will be incomplete."
 
+If the target frontend already has `content/`, inventory every existing EDITED
+page before proposing contract changes. Treat its current prose, emphasis,
+examples, links, and structure as intentional human-owned state. Compare it to
+the existing contract and intent log, but do not infer that RAW or the old brief
+should replace it.
+
 ### Step 3: Interview the Human
 
 Present discoveries and ask focused questions **one at a time** (wait for each answer before asking the next):
@@ -166,6 +172,13 @@ Produce `publishing-contract.prompt.md` using the schema from `.github/templates
 - Every source file path is validated as existing
 - `source_sha256` is included for source-backed pages when feasible
 - Technical Bridge pages include an explicit `allowed_transforms` list
+- Every prose-bearing page declares a revision mode: `INITIALIZE`, `PRESERVE`,
+   `REVISE_IN_PLACE`, or `REFRESH_FROM_RAW`
+- Existing pages default to `PRESERVE`; absent pages default to `INITIALIZE`
+- `REVISE_IN_PLACE` identifies the existing EDITED page as its baseline,
+   includes its current `edited_sha256`, and states a bounded Revision Delta
+- `REFRESH_FROM_RAW` includes the current `edited_sha256` and records explicit
+   human approval to replace the EDITED prose
 - Navigation structure is complete
 - Exclusions are explicit
 
@@ -177,7 +190,22 @@ Present the contract to the human with a summary:
 - Navigation structure
 - Any warnings (missing files, ambiguous intent)
 
-If a COMPOSED page already exists and the revised contract changes that page's brief or inputs, ask the human to choose one of two paths before the Writer runs: continue from the existing draft or start from scratch while using the draft only as context.
+For every existing prose-bearing page affected by the request, propose
+`REVISE_IN_PLACE` unless the human explicitly asks to discard it. Summarize the
+Revision Delta and confirm that unchanged material will be preserved. Use
+`REFRESH_FROM_RAW` only after the human explicitly approves replacement.
+
+If the existing page's protocol no longer describes its human-edited body,
+propose the necessary reclassification: VERBATIM to ADAPTED for allowed
+non-editorial presentation changes, or to COMPOSED for substantive wording;
+ADAPTED to COMPOSED for editorial synthesis. Align the contract to the durable
+draft rather than silently aligning the draft back to RAW.
+
+When the human requests a specific bounded change to one existing EDITED page,
+route to `/revise-frontend-page <frontend-id> <page> [revision request]`. That
+skill performs page resolution, baseline hashing, Revision Delta scoping, and
+in-place editing. Use the Interviewer directly for structural, audience,
+navigation, or protocol-planning changes.
 
 Ask: "Does this capture what you want to publish? Should anything be changed before the Writer begins?"
 

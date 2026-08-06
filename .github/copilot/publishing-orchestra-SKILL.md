@@ -48,7 +48,7 @@ All handoffs use a single contract in `_frontend-N/`:
 
 1. **Human provides intent in chat**; Interviewer records it in `_frontend-N/README.md`
 2. **Interviewer** scans repo, interviews human, produces `publishing-contract.prompt.md` → **human checkpoint**
-3. **Writer** assembles `content/`, generates `_quarto.yml`, renders `_site/` → **human checkpoint**
+3. **Writer** initializes absent pages or applies explicit revision modes to durable drafts, generates `_quarto.yml`, and renders `_site/` → **human checkpoint**
 4. Run `/publishing-validate` to execute the fidelity audit and summarize pass/warn/fail
 5. If issues arise, Writer flags them in `BUILD_REPORT.md` for human review
 
@@ -74,6 +74,7 @@ All handoffs use a single contract in `_frontend-N/`:
 
 - `.github/prompts/publishing-new.prompt.md` — Bootstrap a new frontend workspace
 - `.github/prompts/publishing-validate.prompt.md` — Validate frontend fidelity from chat
+- `.github/skills/revise-frontend-page/SKILL.md` — Safely revise one durable EDITED page in place
 
 ### Frontend Workspaces
 
@@ -88,6 +89,8 @@ All handoffs use a single contract in `_frontend-N/`:
 | Start the publishing pipeline | `@publishing-interviewer` |
 | Bootstrap a new frontend workspace | `/publishing-new` |
 | Re-run only the Write + Render step | `@publishing-writer` |
+| Agentically revise existing EDITED prose | `/revise-frontend-page <ID> <page> [bounded change]` |
+| Render after a manual EDITED micro-edit | Run `quarto render _frontend-N` without re-running Writer |
 | Validate current frontend fidelity | `/publishing-validate` |
 | Change what pages appear | Edit `publishing-contract.prompt.md`, re-run Writer |
 | Change how content is processed | Edit `publishing-rules.instructions.md` |

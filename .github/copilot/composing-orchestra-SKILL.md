@@ -11,7 +11,7 @@ A single-agent system for bootstrapping and iteratively developing analytical re
 
 ## Architecture
 
-```
+```text
 Human ↔ Report Composer
               │
               ├──► analysis/eda-N/     (EDA: explore with open mind)
@@ -21,20 +21,20 @@ Human ↔ Report Composer
 ### Agent
 
 | Agent | Role | Invocation |
-|-------|------|------------|
+| --- | --- | --- |
 | **Report Composer** | Scaffold, interview, develop, iterate | `@report-composer` |
 
 ### Two Modes
 
 | Mode | Purpose | Output | Directory |
-|------|---------|--------|-----------|
+| --- | --- | --- | --- |
 | **EDA** | Discover patterns with open mind | HTML (interactive) | `analysis/eda-N/` |
 | **Report** | Synthesize EDAs into narrative | PDF or HTML | `analysis/report-N/` |
 
 ### Per-Report Artifacts
 
 | File | Purpose |
-|------|---------|
+| --- | --- |
 | `report-contract.prompt.md` | Structured brief: mission, data sources, research questions, graph families |
 | `{name}-data-primer.qmd` | Standalone rendered knowledge base: pipeline, schema, single-person view |
 | `{name}.R` + `{name}.qmd` | Dual-file analytical content (lab + publication layer) |
@@ -49,6 +49,10 @@ Human ↔ Report Composer
 4. **Composer develops** graph families and narrative iteratively with human
 5. **Human activates** in `flow.R` when ready (uncomments `ds_rail` entry)
 
+For a bounded change to an existing QMD that may contain later human edits, use
+`/revise-analysis-page <page> [revision request]`. It preserves the current QMD
+as the status quo and hash-locks the paired R script before writing.
+
 ## Relationship to Publishing Orchestra
 
 Composing creates raw analytical content; Publishing curates it for a website. The two systems are complementary — Composing outputs appear as publishable content that Publishing can later discover and include.
@@ -59,5 +63,6 @@ Composing creates raw analytical content; Publishing curates it for a website. T
 - Agent definition: `.github/agents/report-composer.agent.md`
 - Instructions: `.github/instructions/report-composition.instructions.md`
 - Bootstrap prompt: `.github/prompts/composing-new.prompt.md`
+- Protected revision: `.github/skills/revise-analysis-page/SKILL.md`
 - Templates: `.github/templates/composing-*.{R,qmd,md}` + `data-primer-template.qmd`
 - Style guide: `analysis/eda-1/eda-style-guide.md`
