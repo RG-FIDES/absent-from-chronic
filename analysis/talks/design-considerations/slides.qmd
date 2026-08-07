@@ -14,6 +14,32 @@ format:
 include-in-header:
   text: |
     <style>
+    .reveal .slides section:not(#title-slide):not(#the-starting-question) {
+      font-size: 0.42em;
+    }
+
+    .reveal .slides section:not(#title-slide):not(#the-starting-question) h1,
+    .reveal .slides section:not(#title-slide):not(#the-starting-question) h2,
+    .reveal .slides section:not(#title-slide):not(#the-starting-question) h3,
+    .reveal .slides section:not(#title-slide):not(#the-starting-question) h4,
+    .reveal .slides section:not(#title-slide):not(#the-starting-question) h5,
+    .reveal .slides section:not(#title-slide):not(#the-starting-question) h6,
+    .reveal .slides section:not(#title-slide):not(#the-starting-question) p,
+    .reveal .slides section:not(#title-slide):not(#the-starting-question) li {
+      font-size: inherit;
+      line-height: 1.15;
+    }
+
+    .reveal .slides section#title-slide .title {
+      font-size: 1.6em;
+    }
+
+    .reveal .slides section#title-slide .subtitle,
+    .reveal .slides section#title-slide .quarto-title-author-name,
+    .reveal .slides section#title-slide p {
+      font-size: 0.95em;
+    }
+
     .slide-image {
       display: block;
       width: 100%;
@@ -33,27 +59,27 @@ system that supports a reproducible research enterprise?
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide3.JPG){.slide-image}
 
-# Project Complexity
+##  Project Complexity
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide4.JPG){.slide-image}
 
-# Design Drivers
+## Design Drivers
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide5.JPG){.slide-image}
 
-# Reproducibility Goals
+## Reproducibility Goals
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide6.JPG){.slide-image}
 
-# Scripts As Infrastructure
+## Scripts As Infrastructure
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide7.JPG){.slide-image}
 
-# Data As Flow
+## Data As Flow
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide8.JPG){.slide-image}
 
-# People And Meaning
+## Philosophy
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide9.JPG){.slide-image}
 
@@ -61,55 +87,55 @@ system that supports a reproducible research enterprise?
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide10.JPG){.slide-image}
 
-# Key Features
+# Data
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide11.JPG){.slide-image}
 
-# Key Problems
+## Before Reproducible Research
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide12.JPG){.slide-image}
 
-# Problem One: Scripts
+## Early Solution
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide13.JPG){.slide-image}
 
-# Problem Two: Data
+## Data Flow Challenge
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide14.JPG){.slide-image}
 
-# Problem Three: People
+## Other examples
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide15.JPG){.slide-image}
 
-# Guiding Principles
+## Caseload Forecast - Artefacts
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide16.JPG){.slide-image}
 
-# Architectural Pattern
+## Caseload Forecast - Scripts
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide17.JPG){.slide-image}
 
-# Example Workflow
+# Inside a Project
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide18.JPG){.slide-image}
 
-# Prototype Project
+## Inside a Project 2 
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide19.JPG){.slide-image}
 
-# End-To-End Data Flow
+## RAnalysisSkeleton
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide20.JPG){.slide-image}
 
-# Storage And Serving
+## Basic Repo
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide21.JPG){.slide-image}
 
-# Analysis Products
+## General Repo
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide22.JPG){.slide-image}
 
-# Presentation Layer
+# Scripts
 
 ![](../../../data-private/raw/2026-04-20/2026-04-20-harness-architecture/Slide23.JPG){.slide-image}
 
