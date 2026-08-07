@@ -2,7 +2,7 @@
 title: "Minding the Agents"
 subtitle: "Building Harnesses for Scientific Reporting"
 author: "Andriy Koval"
-date: "2026-07-13"
+date: "2026-04-20"
 format:
   revealjs:
     theme: serif
