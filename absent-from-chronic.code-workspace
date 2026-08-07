@@ -3,6 +3,9 @@
 		{
 			"name": "absent-from-chronic",
 			"path": "."
+		},
+		{
+			"path": "../absent-from-chronic-dev"
 		}
 	],
 	"settings": {}
