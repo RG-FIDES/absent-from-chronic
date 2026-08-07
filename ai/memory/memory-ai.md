@@ -4,6 +4,36 @@ AI system status and technical briefings.
 
 ---
 
+## 2026-08-06 (Harness Promotion)
+
+Promoted the project-agnostic `.github/` harness to **Template ID `2026-08-06`**,
+recorded prominently in `.github/migration.md`. The promoted state clarifies the
+publishing lifecycle as RAW → EDITED → PRINTED: EDITED is the human-reviewable,
+editorially closed state, while PRINTED is the deployment-self-contained state.
+Existing prose-bearing pages are durable human-owned drafts rather than disposable
+generated files. Contracts govern provenance, constraints, and approved operations;
+they are not canonical copies of accepted prose.
+
+Added two guarded, page-scoped revision skills:
+
+- `/revise-analysis-page` preserves an existing `analysis/**/*.qmd` as the prose
+  baseline, hash-locks its paired R script when present, and applies only a bounded
+  Revision Delta. It supports contracted reports, talks with a neighboring README,
+  and legacy standalone QMDs.
+- `/revise-frontend-page` preserves an existing `_frontend-N/content/` page as the
+  EDITED baseline, rejects REDIRECT stubs, verifies `edited_sha256`, and performs a
+  one-shot `REVISE_IN_PLACE` operation before returning the page to `PRESERVE`.
+
+Updated the Composing and Publishing orchestras, agent architecture, agents, prompts,
+contract templates, audit guidance, quick references, and master/per-orchestra
+migration maps to route bounded human-edited revisions through these skills. Replaced
+stale contract-first and automatic-regeneration language with QMD-first or EDITED-first
+guarded resumption. Verified both preflight suites, contracted and contractless analysis
+paths, REDIRECT rejection, physical migration assets, diagnostics, and the full
+`.github/` whitespace gate.
+
+---
+
 ## 2026-05-16 (Pipeline Orchestra implementation)
 
 Implemented Pipeline Orchestra — single-agent system (`@pipeline-engineer`) for pipeline lifecycle management. Created: `.github/pipeline-orchestra-1.md` (design doc), `.github/agents/pipeline-engineer.agent.md`, 4 phased prompts (`pipeline-bootstrap/ellis/validate/audit.prompt.md`), `.github/instructions/pipeline-scripts.instructions.md` (applyTo `manipulation/**`), `guides/pipeline-process.md`. Renamed `extract-metadata.R` → `0-extract-metadata.R`, `2-test-ellis-cache.R` → `3-test-ellis-cache.R`. Updated `flow.R` ds_rail, `.vscode/tasks.json`, `manipulation/pipeline.md`, `ai/project/glossary.md`. Added glossary terms: Pipeline Orchestra, Pipeline Artifact, White-List (Two-Tier).
