@@ -2,12 +2,12 @@
 title: "Minding the Agents"
 subtitle: "Building Harnesses for Scientific Reporting"
 author: "Andriy Koval"
-date: "2026-04-20"
+date: "2026-07-13"
 format:
   revealjs:
     theme: serif
     slide-number: true
-    footer: "Andriy Koval | minding-the-agents | 2026-04-20"
+    footer: "Andriy Koval | minding-the-agents | 2026-07-13"
     transition: slide
     incremental: false
     smaller: false
@@ -15,71 +15,102 @@ format:
 ---
 
 
-# (A) Starting thoughts 
 
-[*As we approach designing harnesses for scientific reporting, let us consider principles that could guide our thinking.*]{style="font-size: 90%;"}
 
-::: {style="font-size: 83%; width: 100%;"}
-**A1** The harness we build is an expression of the objectives we perceive.
+# [About the Audience]{style="font-size: 80%;"}
 
-**A2** Agent exists to help you pay attention, to guide your focus. 
-
-**A3** With language we inject our mind into files.
+::: {style="font-size: 80%;"}
+- those who need to analyse data to answer research questions
+- those who need to reproduce their analytic solutions
+- analysts who learned to code | coders who learned to analyze 
 :::
 
-## A1 Reflection and Expression {background-color="#E9F7EF" style="font-size: 80%;"}
+# [(A) Starting Thoughts]{style="font-size: 80%;"}
 
 ::: {.columns}
-::: {.column width="40%"}
-
-[**A1** The harness we build is an expression of the objectives we perceive.]{style="font-size: 70%;"}
-
-::: {style="font-size: 90%;"}
-**Reflection** — skills and templates **will** be shaped by our mental models and cognitive habits, intended or not
-
-**Expression** — skills and templates **should** therefore be built to express opinions, not merely to execute tasks
-
-
-:::
-:::
-
-::: {.column style="font-size: 80%;"}
-
-[Each script is unique, but united by a common structure.]{style="font-size: 75%;"}
+::: {.column width="35%"}
 
 <div style="margin: 0;">
-  <img src="images/internal-script-structure.jpg" alt="Internal script structure mapped onto exposition, development, and recapitulation" style="width: 100%; display: block;">
+  <a href="https://www.amazon.ca/s?k=John+Chambers+Software+for+Data+Analysis+Programming+with+R" target="_blank">
+    <img src="images/chambers-2008.jpg" alt="Cover of Software for Data Analysis: Programming with R by John M. Chambers" style="width: 80%; display: block;">
+  </a>
 </div>
 
-[Genres, styles, compositional conventions and techniques]{style="font-size: 75%;"}
+::: 
+::: {.column width="65%" style="font-size: 58%;"}
 
+> The first principle I propose is that our Mission, as users and creators of
+> software for data analysis, is to enable the best and most thorough exploration
+> of data possible.
 
-<div style="margin: 0;">
-  <img src="images/generic-fugal-structure.jpg" alt="Generic fugal structure showing exposition, middle section, final section, and coda across three voices" style="width: 100%; display: block;">
-  <p style="font-size: 0.62em; margin-top: 0.35em; margin-bottom: 0;">
-    Generic fugal structure — <a href="https://composerfocus.com/how-to-write-a-fugue/">composerfocus.com</a>
-  </p>
-</div>
+> Exploration is our mission; we and those who use our software want to
+> find new paths to understand the data and the underlying processes.
+
+> This is the second principle: the computations and the software for data
+> analysis should be trustworthy: they should do what they claim, and be seen
+> to do so.
+
 :::
 :::
 
-## A2 Focus and Learning {background-color="#D4EFDF"}
 
-[**A2** Agent exists to help you pay attention, to guide your focus.]{style="font-size: 70%;"}
+## [(A1) Data Analysis as Software]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
 
-Ramifications of this principle for harness design:
+<style>
+.book-grid .book-cell > p {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  margin: 0;
+  width: 100%;
+}
 
-- The shape of the harness is meant for humans  
-- Human learning is agent's success criterion
+.book-grid .book-cell img {
+  display: block;
+  height: 32vh !important;
+  margin: 0;
+  max-height: 32vh !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  width: auto !important;
+}
 
+.book-grid .book-cell a {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+</style>
 
-## A3 Words and Images {background-color="#A9DFBF" style="font-size: 80%;"}
+::: {.book-grid .nostretch style="width: 78%; height: 68vh; margin: 0.2rem auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.2rem;"}
+::: {.book-cell style="min-height: 0; overflow: hidden;"}
+[![](images/books/wilkinson-2005-grammar-of-graphics.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=Leland+Wilkinson+Grammar+of+Graphics){target="_blank"}
+:::
 
-[**A3** With language we inject our mind into files.]{style="font-size: 70%;"}
+::: {.book-cell style="min-height: 0; overflow: hidden;"}
+[![](images/books/cleveland-1985-elements-graphing-data.png){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=William+Cleveland+Elements+of+Graphing+Data){target="_blank"}
+:::
 
-<div style="margin: 0; text-align: center;">
-  <img src="images/ai-communication-model.png" alt="Communication model showing two humans, each paired with an LLM, exchanging representations of a statistical model" style="max-height: 72vh; max-width: 100%; display: block; margin: 0 auto;">
-</div>
+::: {.book-cell style="min-height: 0; overflow: hidden;"}
+[![](images/books/chambers-1983-graphical-methods.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=John+Chambers+Graphical+Methods+for+Data+Analysis){target="_blank"}
+:::
+
+::: {.book-cell style="min-height: 0; overflow: hidden;"}
+[![](images/books/tufte-1983-visual-display.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=Edward+Tufte+Visual+Display+of+Quantitative+Information){target="_blank"}
+:::
+
+::: {.book-cell style="min-height: 0; overflow: hidden;"}
+[![](images/books/tukey-1977-eda.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=John+Tukey+Exploratory+Data+Analysis){target="_blank"}
+:::
+
+::: {.book-cell style="min-height: 0; overflow: hidden;"}
+[![](images/books/fisher-1925-statistical-methods.jpeg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=R+A+Fisher+Statistical+Methods+for+Research+Workers){target="_blank"}
+:::
+:::
+
 
 
 # [(B) Scientific Reporting]{style="font-size: 80%;"}
@@ -100,7 +131,7 @@ Ramifications of this principle for harness design:
 ::: {.columns}
 ::: {.column width="50%"}
 
-[The rectangle we need is never the rectangle we are given. Manipulation is where we earn it. ]{style="font-size: 85%;"}
+[*The rectangle we need is never the rectangle we are given. Manipulation is where we earn it.*]{style="font-size: 85%;"}
 
 [Representative issues and challenges:]{style="font-size: 65%;"}
 
@@ -164,7 +195,7 @@ sample_flow             n remaining     excluded
 ::: {.columns}
 ::: {.column width="50%"}
 
-[A clean rectangle is silent. Analysis is where we build the instruments that make it speak.]{style="font-size: 85%;"}
+[*A clean rectangle is silent. Analysis is where we build the instruments that make it speak.*]{style="font-size: 85%;"}
 
 ::: {style="font-size: 68%;"}
 **Scope discipline** — one folder holds one monothematic engagement, not a drawer of everything
@@ -228,7 +259,7 @@ report-contract.prompt.md   the question, agreed in writing
 ::: {.columns}
 ::: {.column width="50%"}
 
-[A repository is not an argument. The frontend is where we choose the reader, and answer for the choice.]{style="font-size: 85%;"}B
+[*A repository is not an argument. The frontend is where we choose the reader, and answer for the choice.*]{style="font-size: 85%;"}
 
 ::: {style="font-size: 68%;"}
 **Exposure** — private paths, credentials, and working notes must not survive the trip to a public artifact
@@ -291,9 +322,9 @@ eda-72.html        ──►  REDIRECT   ─┼─► content/ ──► _site/
 :::
 :::
 
-# (C) Agent Harnesses {style="font-size: 80%;"}
+# [(C) Agent Harnesses]{style="font-size: 80%;"}
 
-::: {.columns}
+::: {.columns style="font-size: 80%;"}
 ::: {.column width="33%"}
 
 **Pipeline Orchestra**
@@ -352,14 +383,12 @@ eda-72.html        ──►  REDIRECT   ─┼─► content/ ──► _site/
 :::
 :::
 
-
 ## C1 Pipeline Orchestra {background-color="#AED6F1" style="font-size: 80%;"}
-
 
 ::: {.columns}
 ::: {.column width="50%" style="font-size: 100%;"}
 
-[Procedures and conventions for extracting, transporting, and transforming raw data]{style="font-size: 90%;"}
+[*Procedures and conventions for extracting, transporting, and transforming raw data.*]{style="font-size: 90%;"}
 
 
 [General form could be expressed as:]{style="font-size: 90%;"}
@@ -411,14 +440,12 @@ Project-agnostic harness
 :::
 :::
 
-## C2 Composing Orchestra{background-color="#FAD7A0"}
-
-
+## C2 Composing Orchestra{background-color="#FAD7A0"  style="font-size: 80%;"}
 
 ::: {.columns}
-::: {.column width="50%"}
+::: {.column width="40%"}
 
-[Rules and practices for composing monothematic narratives of data engagement]{style="font-size: 70%;"}
+[*Rules and practices for composing monothematic narratives of data engagement.*]{style="font-size: 90%;"}
 
 One question → one graph family. Artifacts nest as thought unfolds.
 
@@ -438,7 +465,7 @@ Question 2  ──►  g2          "first look"
 :::
 :::
 
-::: {.column style="font-size: 80%;"}
+::: {.column style="font-size: 90%;"}
 
 Project-agnostic harness
 
@@ -464,12 +491,12 @@ Project-agnostic harness
 :::
 :::
 
-## C3 Publishing Orchestra {background-color="#D7BDE2"}
+## C3 Publishing Orchestra {background-color="#D7BDE2" style="font-size: 80%;"}
 
 ::: {.columns}
 ::: {.column width="50%"}
 
-[Editorial, organizational, and aesthetic choices for delivering a customized communication.]{style="font-size: 70%;"}
+[*Editorial, organizational, and aesthetic choices for delivering a customized communication.*]{style="font-size: 90%;"}
 
 Governs publication of a customized frontend.
 
@@ -515,3 +542,82 @@ Project-agnostic harness
 :::
 :::
 
+
+# [(D) Closing thoughts]{style="font-size: 80%;"}
+
+[*As we approach designing harnesses for scientific reporting, let us consider principles that could/should guide our thinking.*]{style="font-size: 90%;"}
+
+::: {style="font-size: 83%; width: 100%;"}
+**D1** The harness we build is an expression of the objectives we perceive.
+
+**D2** Agent exists to help you pay attention, to guide your focus. 
+
+**D3** Knowledge is a conversation about data.
+:::
+
+## D1 Reflection and Expression {background-color="#D4EFDF" style="font-size: 80%;"}
+
+::: {.columns}
+::: {.column width="40%"}
+
+[**D1** The harness we build is an expression of the objectives we perceive.]{style="font-size: 70%;"}
+
+::: {style="font-size: 90%;"}
+**Reflection** — skills and templates **will** be shaped by our mental models and cognitive habits, intended or not
+
+**Expression** — skills and templates **should** therefore be built to express opinions, not merely to execute tasks
+
+
+:::
+:::
+
+::: {.column style="font-size: 80%;"}
+
+[Each script is unique, but united by a common structure.]{style="font-size: 75%;"}
+
+<div style="margin: 0;">
+  <img src="images/internal-script-structure.jpg" alt="Internal script structure mapped onto exposition, development, and recapitulation" style="width: 100%; display: block;">
+</div>
+
+[Genres, styles, compositional conventions and techniques]{style="font-size: 75%;"}
+
+
+<div style="margin: 0;">
+  <img src="images/generic-fugal-structure.jpg" alt="Generic fugal structure showing exposition, middle section, final section, and coda across three voices" style="width: 100%; display: block;">
+  <p style="font-size: 0.62em; margin-top: 0.35em; margin-bottom: 0;">
+    Generic fugal structure — <a href="https://composerfocus.com/how-to-write-a-fugue/">composerfocus.com</a>
+  </p>
+</div>
+:::
+:::
+
+## D2 Focus and Learning {background-color="#D4EFDF" style="font-size: 80%;"}
+
+[**D2** Agent exists to help you pay attention, to guide your focus.]{style="font-size: 70%;"}
+
+Ramifications of this principle for harness design:
+
+- The shape of the harness is meant for humans  
+- Human learning is agent's success criterion
+
+
+## D3 Communication Model {background-color="#D4EFDF" style="font-size: 80%;"}
+
+[**D3** Knowledge is a conversation about data.]{style="font-size: 70%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/ai-communication-model.png" alt="Communication model showing two humans, each paired with an LLM, exchanging representations of a statistical model" style="max-height: 72vh; max-width: 130%; display: block; margin: 0 auto;">
+</div>
+
+
+
+# {background-color="#FFFFFF"}
+
+<div style="width: 100%; text-align: right; font-size: 80%;">
+  <div style="text-align: left;"><em>People who see only one side of things engage in quarrels and disputes</em></div>
+  <div style="text-align: left;"><em>(Udana 6.4)</em></div>
+</div>
+
+<div style="margin: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 86vh;">
+  <img src="images/Blind_men_and_elephant3.jpg" alt="Epistemological elephant" style="max-height: 120%; max-width: 100%; width: auto; height: auto; display: block;">
+</div>
