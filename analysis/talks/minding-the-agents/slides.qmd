@@ -57,60 +57,112 @@ format:
 ## [(A1) Data Analysis as Software]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
 
 <style>
+.book-grid .book-cell {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+
+.book-grid .book-cell .book-year {
+  flex: 0 0 auto;
+  font-size: 0.75em;
+  font-weight: bold;
+  line-height: 1.3;
+  margin: 0 0 0.2rem 0;
+}
+
 .book-grid .book-cell > p {
   align-items: center;
   display: flex;
-  height: 100%;
+  flex: 0 0 auto;
   justify-content: center;
   margin: 0;
   width: 100%;
-}
-
-.book-grid .book-cell img {
-  display: block;
-  height: 32vh !important;
-  margin: 0;
-  max-height: 32vh !important;
-  max-width: 100% !important;
-  object-fit: contain !important;
-  width: auto !important;
 }
 
 .book-grid .book-cell a {
   align-items: center;
   display: flex;
-  height: 100%;
   justify-content: center;
   width: 100%;
 }
+
+.a1-grid .book-cell img {
+  display: block;
+  height: 27vh !important;
+  margin: 0;
+  max-height: 27vh !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  width: auto !important;
+}
+
+.a2-grid .book-cell img {
+  display: block;
+  height: 33vh !important;
+  margin: 0;
+  max-height: 33vh !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  width: auto !important;
+}
 </style>
 
-::: {.book-grid .nostretch style="width: 78%; height: 68vh; margin: 0.2rem auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.2rem;"}
+::: {.book-grid .a1-grid .nostretch style="width: 78%; height: 68vh; margin: 0.2rem auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.2rem;"}
 ::: {.book-cell style="min-height: 0; overflow: hidden;"}
+<div class="book-year">2005</div>
 [![](images/books/wilkinson-2005-grammar-of-graphics.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=Leland+Wilkinson+Grammar+of+Graphics){target="_blank"}
 :::
 
 ::: {.book-cell style="min-height: 0; overflow: hidden;"}
+<div class="book-year">1985</div>
 [![](images/books/cleveland-1985-elements-graphing-data.png){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=William+Cleveland+Elements+of+Graphing+Data){target="_blank"}
 :::
 
 ::: {.book-cell style="min-height: 0; overflow: hidden;"}
+<div class="book-year">1983</div>
 [![](images/books/chambers-1983-graphical-methods.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=John+Chambers+Graphical+Methods+for+Data+Analysis){target="_blank"}
 :::
 
 ::: {.book-cell style="min-height: 0; overflow: hidden;"}
+<div class="book-year">1983</div>
 [![](images/books/tufte-1983-visual-display.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=Edward+Tufte+Visual+Display+of+Quantitative+Information){target="_blank"}
 :::
 
 ::: {.book-cell style="min-height: 0; overflow: hidden;"}
+<div class="book-year">1977</div>
 [![](images/books/tukey-1977-eda.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=John+Tukey+Exploratory+Data+Analysis){target="_blank"}
 :::
 
 ::: {.book-cell style="min-height: 0; overflow: hidden;"}
+<div class="book-year">1925</div>
 [![](images/books/fisher-1925-statistical-methods.jpeg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=R+A+Fisher+Statistical+Methods+for+Research+Workers){target="_blank"}
 :::
 :::
 
+
+
+
+##  [(A2) Reproducible Research]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
+
+::: {.book-grid .a2-grid .nostretch style="width: 78%; height: 40vh; margin: 0.2rem auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(1, minmax(0, 1fr)); gap: 0.35rem 0.2rem;"}
+::: {.book-cell style="min-height: 0; overflow: hidden;"}
+<div class="book-year">2009</div>
+[![](images/books/wickham-2009-ggplo2.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://ggplot2-book.org/){target="_blank"}
+:::
+
+::: {.book-cell style="min-height: 0; overflow: hidden;"}
+<div class="book-year">2013</div>
+[![](images/books/xie-2013-knitr.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://github.com/yihui/knitr-book){target="_blank"}
+:::
+
+::: {.book-cell style="min-height: 0; overflow: hidden;"}
+<div class="book-year">2017</div>
+[![](images/books/wickham-2017-r4ds.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://r4ds.had.co.nz/){target="_blank"}
+:::
+:::
 
 
 # [(B) Scientific Reporting]{style="font-size: 80%;"}
@@ -131,9 +183,9 @@ format:
 ::: {.columns}
 ::: {.column width="50%"}
 
-[*The rectangle we need is never the rectangle we are given. Manipulation is where we earn it.*]{style="font-size: 85%;"}
+[*The rectangle we need is never the rectangle we are given. Manipulation is where we earn it.*]{style="font-size: 82%;"}
 
-[Representative issues and challenges:]{style="font-size: 65%;"}
+[Representative challenges:]{style="font-size: 65%;"}
 
 ::: {style="font-size: 68%;"}
 
@@ -197,6 +249,8 @@ sample_flow             n remaining     excluded
 
 [*A clean rectangle is silent. Analysis is where we build the instruments that make it speak.*]{style="font-size: 85%;"}
 
+[Key concepts:]{style="font-size: 65%;"}
+
 ::: {style="font-size: 68%;"}
 **Scope discipline** — one folder holds one monothematic engagement, not a drawer of everything
 
@@ -204,7 +258,7 @@ sample_flow             n remaining     excluded
 
 **Variation is evidence** — alternate cuts of the same question are siblings, not replacements; the discarded view stays part of the record
 
-**A scratch pad is not a report** — until it renders, it does not exist
+**A scratch pad is not a report** — report exists when publication layer renders.
 
 **Genre shapes expectation** — each engagement belongs to a recognizable form: exploratory (EDA), inferential (model estimation), or presentational (report)
 :::
@@ -261,10 +315,12 @@ report-contract.prompt.md   the question, agreed in writing
 
 [*A repository is not an argument. The frontend is where we choose the reader, and answer for the choice.*]{style="font-size: 85%;"}
 
-::: {style="font-size: 68%;"}
-**Exposure** — private paths, credentials, and working notes must not survive the trip to a public artifact
+[Typical areas of concern:]{style="font-size: 65%;"}
 
-**Register** — a filename or a command is meaningful to an engineer and noise to an external reader
+::: {style="font-size: 68%;"}
+**Privacy** — private paths, credentials, and working notes must not survive the trip to a public artifact
+
+**Register** — what is meaningful to engineers may be noise to external readers; the site must speak to its audience, not to its authors
 
 **Custody** — a document copied verbatim must arrive unedited, or the site must say plainly that it did not
 
@@ -500,7 +556,7 @@ Project-agnostic harness
 
 Governs publication of a customized frontend.
 
-::: {style="font-size: 0.62em;"}
+::: {style="font-size: 0.80em;"}
 ```text                 
 Agent         Interviewer + Writer       quarto
 Data      RAW ------------.------> EDITED ----> PRINTED
