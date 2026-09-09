@@ -1,0 +1,47 @@
+# AI for Data Science Teams
+
+Talk for the quarterly planning branch meeting of **Public Safety and Emergency
+Services**, 2026-09-09.
+
+## Files
+
+| File | Role |
+| --- | --- |
+| `slides.qmd` | Deck source (revealjs, 1122 x 794 canvas = landscape A4 at 96 dpi) |
+| `render-talk-pdf.R` | Renders the deck, then exports a one-page-per-slide PDF via decktape |
+| `overview-top-left-anchor.html` | Keeps the overview grid anchored top-left |
+| `images/SOURCES.md` | Provenance of every image in `images/` |
+
+## Slide provenance
+
+| # | New slide | Source |
+| --- | --- | --- |
+| 1 | Title | new |
+| 2 | About the Audience | `minding-the-agents` slide 2 |
+| 3 | (A) Starting Thoughts | `minding-the-agents` slide 3 (A) |
+| 4 | (A1) Data Analysis as Software | `minding-the-agents` slide 4 (A1) |
+| 5 | (B) What do informaticians do? | `peal-4099` Backdrop |
+| 6 | B1 Motivation for Research Data Warehousing | `peal-4099` |
+| 7 | B2 Dialectic Epistemology for Research Analytics | `peal-4099` |
+| 8 | B3 Communication Model | `minding-the-agents` slide 17 (D3) |
+| 9 | (C) Scientific Reporting | `minding-the-agents` slide 6 (B) |
+| 10 | (D) Agent Harnesses | `minding-the-agents` slide 10 (C) |
+| 11 | E1 Reflection and Expression | `minding-the-agents` (D1) |
+| 12 | E2 Focus and Learning | `minding-the-agents` (D2) |
+| 13 | Closing — epistemological elephant | `minding-the-agents` slide 18 |
+
+Section letters were resequenced (`B`, `C`, `D`, `E`) so the labels read in order
+in the new arrangement; the body content is otherwise carried over unchanged.
+
+## Build
+
+```powershell
+# HTML only
+quarto render analysis/talks/ai4-ds-teams/slides.qmd
+
+# HTML + landscape-A4 PDF stack (run from the project root)
+Rscript analysis/talks/ai4-ds-teams/render-talk-pdf.R
+```
+
+Print the resulting `slides.pdf` at 100% scale on A4 landscape — page geometry
+already matches, so no shrink-to-fit is needed.
