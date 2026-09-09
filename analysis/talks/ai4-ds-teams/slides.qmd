@@ -1,0 +1,300 @@
+---
+title: "AI for Data Science Teams"
+subtitle: "Building Harnesses for Reproducible Analytics"
+author: "Andriy Koval"
+date: "2026-09-09"
+format:
+  revealjs:
+    theme: serif
+    slide-number: true
+    footer: "Andriy Koval | AI for Data Science Teams | Public Safety and Emergency Services | 2026-09-09"
+    transition: slide
+    incremental: false
+    smaller: false
+    # 1122 x 794 px = A4 landscape at 96 dpi, so the decktape export in
+    # render-talk-pdf.R lands on a printable landscape A4 page without rescaling.
+    width: 1122
+    height: 794
+    include-after-body: overview-top-left-anchor.html
+---
+
+# [About the Audience]{style="font-size: 80%;"}
+
+::: {style="font-size: 80%;"}
+- those who need to analyse data to answer research questions
+- those who need to reproduce their analytic solutions
+- analysts who learned to code | coders who learned to analyze
+:::
+
+# [(A) Starting Thoughts]{style="font-size: 80%;"}
+
+::: {.columns}
+::: {.column width="35%"}
+
+<div style="margin: 0;">
+  <a href="https://www.amazon.ca/s?k=John+Chambers+Software+for+Data+Analysis+Programming+with+R" target="_blank">
+    <img src="images/chambers-2008.jpg" alt="Cover of Software for Data Analysis: Programming with R by John M. Chambers" style="width: 80%; display: block;">
+  </a>
+</div>
+
+:::
+::: {.column width="65%" style="font-size: 58%;"}
+
+> The first principle I propose is that our Mission, as users and creators of
+> software for data analysis, is to enable the best and most thorough exploration
+> of data possible.
+
+> Exploration is our mission; we and those who use our software want to
+> find new paths to understand the data and the underlying processes.
+
+> This is the second principle: the computations and the software for data
+> analysis should be trustworthy: they should do what they claim, and be seen
+> to do so.
+
+:::
+:::
+
+
+## [(A1) Data Analysis as Software]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
+
+<style>
+/* Sized in px against the 1122 x 794 reveal canvas so the grid survives the
+   decktape capture at any window size. */
+.a1-grid {
+  display: grid;
+  gap: 0.2rem 0.4rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: 610px;
+  margin: 0.2rem auto 0;
+  width: 70%;
+}
+
+.a1-grid .book-cell {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+}
+
+.a1-grid .book-year {
+  font-size: 0.55em;
+  font-weight: bold;
+  line-height: 1.1;
+  margin: 0 0 0.1rem 0;
+}
+
+.a1-grid .book-cell figure,
+.a1-grid .book-cell figure > p,
+.a1-grid .book-cell a {
+  display: block;
+  margin: 0;
+  text-align: center;
+}
+
+.a1-grid .book-cell img {
+  display: inline-block;
+  height: auto !important;
+  margin: 0;
+  max-height: 262px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  width: auto !important;
+}
+</style>
+
+::: {.a1-grid .nostretch}
+::: {.book-cell}
+<div class="book-year">2005</div>
+[![](images/books/wilkinson-2005-grammar-of-graphics.jpg){.nostretch}](https://www.amazon.ca/s?k=Leland+Wilkinson+Grammar+of+Graphics){target="_blank"}
+:::
+
+::: {.book-cell}
+<div class="book-year">1985</div>
+[![](images/books/cleveland-1985-elements-graphing-data.png){.nostretch}](https://www.amazon.ca/s?k=William+Cleveland+Elements+of+Graphing+Data){target="_blank"}
+:::
+
+::: {.book-cell}
+<div class="book-year">1983</div>
+[![](images/books/chambers-1983-graphical-methods.jpg){.nostretch}](https://www.amazon.ca/s?k=John+Chambers+Graphical+Methods+for+Data+Analysis){target="_blank"}
+:::
+
+::: {.book-cell}
+<div class="book-year">1983</div>
+[![](images/books/tufte-1983-visual-display.jpg){.nostretch}](https://www.amazon.ca/s?k=Edward+Tufte+Visual+Display+of+Quantitative+Information){target="_blank"}
+:::
+
+::: {.book-cell}
+<div class="book-year">1977</div>
+[![](images/books/tukey-1977-eda.jpg){.nostretch}](https://www.amazon.ca/s?k=John+Tukey+Exploratory+Data+Analysis){target="_blank"}
+:::
+
+::: {.book-cell}
+<div class="book-year">1925</div>
+[![](images/books/fisher-1925-statistical-methods.jpeg){.nostretch}](https://www.amazon.ca/s?k=R+A+Fisher+Statistical+Methods+for+Research+Workers){target="_blank"}
+:::
+:::
+
+
+# (B) What do informaticians do? {background-color="#F4F6F6" style="font-size: 50%;"}
+
+[*I design tools for research analytics. Reproducible practices for collaboration and teamwork are a big part of it.*]{style="font-size: 110%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/motivation-data-warehousing.jpg" alt="Traditional analytic cycle: manager, analyst, and business intelligence exchanging spreadsheets and documents around a database" style="max-height: 560px; max-width: 100%; display: block; margin: 0 auto;">
+</div>
+
+## B1 Motivation for Research Data Warehousing {background-color="#F4F6F6" style="font-size: 80%;"}
+
+[*I build data warehousing solutions that remove some workflow bottlenecks but call for new skills and roles.*]{style="font-size: 70%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/research-data-warehousing.jpg" alt="Side-by-side comparison of the traditional analytic cycle and the research data warehousing cycle with writer, scientists, and engineer" style="max-height: 560px; max-width: 100%; display: block; margin: 0 auto;">
+</div>
+
+## B2 Dialectic Epistemology for Research Analytics {background-color="#F4F6F6" style="font-size: 65%;"}
+
+[*Emerging use of AI in practice of data science creates the disruption that cannot be ignored.*]{style="font-size: 90%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/dialectic-epistemology.jpg" alt="Research data warehousing cycle with an AI layer wrapping the writer, scientists, and the relational database" style="max-height: 560px; max-width: 100%; display: block; margin: 0 auto;">
+</div>
+
+## B3 Communication Model {background-color="#F4F6F6" style="font-size: 55%;"}
+
+[**B3** Knowledge is a conversation about data.]{style="font-size: 100%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/ai-communication-model.png" alt="Communication model showing two humans, each paired with an LLM, exchanging representations of a statistical model" style="max-height: 570px; max-width: 100%; display: block; margin: 0 auto;">
+</div>
+
+
+# [(C) Scientific Reporting]{style="font-size: 80%;"}
+
+[*Three territories of the reporting workflow, each solving a distinct problem.*]{style="font-size: 80%;"}
+
+::: {style="font-size: 80%; width: 100%;"}
+**C1** [Manipulation]{style="color: red;"} — Raw data arrives in the shape of its source, not of our question; [`./manipulation`]{style="color: red;"} is where we reshape it and earn a trustworthy rectangle.
+
+**C2** [Analysis]{style="color: red;"} — Data does not speak on its own; [`./analysis`]{style="color: red;"} is where we compose and catalogue the artifacts created during interrogation.
+
+**C3** [Frontend]{style="color: red;"} — Some reports will never face external readers; [`./_frontend-N`]{style="color: red;"} is where we decide what to show, to whom, and how.
+:::
+
+
+# [(D) Agent Harnesses]{style="font-size: 80%;"}
+
+::: {.columns style="font-size: 80%;"}
+::: {.column width="33%"}
+
+**Pipeline Orchestra**
+
+[*Engineering: raw data → trustworthy rectangle*]{style="font-size: 80%;"}
+
+::: {style="font-size: 65%;"}
+**Agent** `@pipeline-engineer`
+
+**Writes to** `manipulation/`
+
+**Flow** source → ferry → ellis → served
+
+**Governs** transport, transformation, and validation of incoming data
+
+**Accountability** INPUT-manifest records what arrived; CACHE-manifest records what is served
+:::
+:::
+
+::: {.column width="33%"}
+
+**Composing Orchestra**
+
+[*Reporting: clean data → analytical artifact*]{style="font-size: 80%;"}
+
+::: {style="font-size: 65%;"}
+**Agent** `@report-composer`
+
+**Writes to** `analysis/`
+
+**Flow** contract → `.R` laboratory → `.qmd` publication
+
+**Governs** monothematic engagement: one question, one folder, one artifact family
+
+**Accountability** report-contract anchors scope; artifacts are numbered and inventoried
+:::
+:::
+
+::: {.column width="33%"}
+
+**Publishing Orchestra**
+
+[*Publishing: existing artifacts → curated site*]{style="font-size: 80%;"}
+
+::: {style="font-size: 65%;"}
+**Agents** `@interviewer` + `@writer`
+
+**Writes to** `_frontend-N/`
+
+**Flow** RAW → EDITED (`content/`) → PRINTED (`_site/`)
+
+**Governs** editorial selection, audience register, and protocol fidelity
+
+**Accountability** TRANSFORM_LOG records every change; fidelity report is the gate
+:::
+:::
+:::
+
+
+# [E1 Reflection and Expression]{style="font-size: 55%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
+
+::: {.columns}
+::: {.column width="40%"}
+
+[**E1** The harness we build is an expression of the objectives we perceive.]{style="font-size: 70%;"}
+
+::: {style="font-size: 90%;"}
+**Reflection** — skills and templates **will** be shaped by our mental models and cognitive habits, intended or not
+
+**Expression** — skills and templates **should** therefore be built to express opinions, not merely to execute tasks
+:::
+:::
+
+::: {.column style="font-size: 80%;"}
+
+[Each script is unique, but united by a common structure.]{style="font-size: 75%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/internal-script-structure.jpg" alt="Internal script structure mapped onto exposition, development, and recapitulation" style="max-height: 225px; max-width: 100%; width: auto; display: inline-block;">
+</div>
+
+[Genres, styles, compositional conventions and techniques]{style="font-size: 75%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/generic-fugal-structure.jpg" alt="Generic fugal structure showing exposition, middle section, final section, and coda across three voices" style="max-height: 200px; max-width: 100%; width: auto; display: inline-block;">
+  <p style="font-size: 0.62em; margin-top: 0.2em; margin-bottom: 0;">
+    Generic fugal structure — <a href="https://composerfocus.com/how-to-write-a-fugue/">composerfocus.com</a>
+  </p>
+</div>
+:::
+:::
+
+# [E2 Focus and Learning]{style="font-size: 55%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
+
+[**E2** Agent exists to help you pay attention, to guide your focus.]{style="font-size: 70%;"}
+
+Ramifications of this principle for harness design:
+
+- The shape of the harness is meant for humans
+- Human learning is agent's success criterion
+
+
+# {background-color="#FFFFFF"}
+
+<div style="width: 100%; text-align: right; font-size: 80%;">
+  <div style="text-align: left;"><em>People who see only one side of things engage in quarrels and disputes</em></div>
+  <div style="text-align: left;"><em>(Udana 6.4)</em></div>
+</div>
+
+<div style="margin: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 660px;">
+  <img src="images/Blind_men_and_elephant3.jpg" alt="Epistemological elephant" style="max-height: 100%; max-width: 100%; width: auto; height: auto; display: block;">
+</div>
