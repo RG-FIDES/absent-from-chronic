@@ -26,7 +26,7 @@ format:
 - analysts who learned to code | coders who learned to analyze
 :::
 
-# [(A) Starting Thoughts]{style="font-size: 80%;"}
+# [(A) About the Author]{style="font-size: 80%;"}
 
 ::: {.columns}
 ::: {.column width="35%"}
@@ -137,36 +137,92 @@ format:
 :::
 
 
-# (B) What do informaticians do? {background-color="#F4F6F6" style="font-size: 50%;"}
+## [(A2) Reproducible Research]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
 
-[*I design tools for research analytics. Reproducible practices for collaboration and teamwork are a big part of it.*]{style="font-size: 110%;"}
+<style>
+.a2-grid {
+  display: grid;
+  gap: 0.2rem 0.8rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 520px;
+  margin: 0.4rem auto 0;
+  width: 94%;
+}
+
+.a2-grid .book-cell {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+}
+
+.a2-grid .book-year {
+  font-size: 0.55em;
+  font-weight: bold;
+  line-height: 1.1;
+  margin: 0 0 0.15rem 0;
+}
+
+.a2-grid .book-cell figure,
+.a2-grid .book-cell figure > p,
+.a2-grid .book-cell a {
+  display: block;
+  margin: 0;
+  text-align: center;
+}
+
+.a2-grid .book-cell img {
+  display: inline-block;
+  height: auto !important;
+  margin: 0;
+  max-height: 470px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  width: auto !important;
+}
+</style>
+
+::: {.a2-grid .nostretch}
+::: {.book-cell}
+<div class="book-year">2009</div>
+[![](images/books/wickham-2009-ggplo2.jpg){.nostretch}](https://ggplot2-book.org/){target="_blank"}
+:::
+
+::: {.book-cell}
+<div class="book-year">2013</div>
+[![](images/books/xie-2013-knitr.jpg){.nostretch}](https://github.com/yihui/knitr-book){target="_blank"}
+:::
+
+::: {.book-cell}
+<div class="book-year">2017</div>
+[![](images/books/wickham-2017-r4ds.jpg){.nostretch}](https://r4ds.had.co.nz/){target="_blank"}
+:::
+:::
+
+
+# (B) Data Science is a Team Sport {background-color="#F4F6F6" style="font-size: 50%;"}
+
+[*What is the rulebook? How do we collaborate and teamwork in reproducible research?*]{style="font-size: 110%;"}
 
 <div style="margin: 0; text-align: center;">
   <img src="images/motivation-data-warehousing.jpg" alt="Traditional analytic cycle: manager, analyst, and business intelligence exchanging spreadsheets and documents around a database" style="max-height: 560px; max-width: 100%; display: block; margin: 0 auto;">
 </div>
 
-## B1 Motivation for Research Data Warehousing {background-color="#F4F6F6" style="font-size: 80%;"}
+## B1 Critique of the Standard Model {background-color="#F4F6F6" style="font-size: 80%;"}
 
-[*I build data warehousing solutions that remove some workflow bottlenecks but call for new skills and roles.*]{style="font-size: 70%;"}
+[*Warehousing data for research removes some bottlenecks but calls for new skills and roles.*]{style="font-size: 70%;"}
 
 <div style="margin: 0; text-align: center;">
   <img src="images/research-data-warehousing.jpg" alt="Side-by-side comparison of the traditional analytic cycle and the research data warehousing cycle with writer, scientists, and engineer" style="max-height: 560px; max-width: 100%; display: block; margin: 0 auto;">
 </div>
 
-## B2 Dialectic Epistemology for Research Analytics {background-color="#F4F6F6" style="font-size: 65%;"}
+## B2 Data Science in the Age of Agentic AI {background-color="#F4F6F6" style="font-size: 65%;"}
 
-[*Emerging use of AI in practice of data science creates the disruption that cannot be ignored.*]{style="font-size: 90%;"}
+[*Unignorable disruption. What are your examples? Wins? Wishes?*]{style="font-size: 90%;"}
 
 <div style="margin: 0; text-align: center;">
   <img src="images/dialectic-epistemology.jpg" alt="Research data warehousing cycle with an AI layer wrapping the writer, scientists, and the relational database" style="max-height: 560px; max-width: 100%; display: block; margin: 0 auto;">
-</div>
-
-## B3 Communication Model {background-color="#F4F6F6" style="font-size: 55%;"}
-
-[**B3** Knowledge is a conversation about data.]{style="font-size: 100%;"}
-
-<div style="margin: 0; text-align: center;">
-  <img src="images/ai-communication-model.png" alt="Communication model showing two humans, each paired with an LLM, exchanging representations of a statistical model" style="max-height: 570px; max-width: 100%; display: block; margin: 0 auto;">
 </div>
 
 
@@ -245,7 +301,20 @@ format:
 :::
 
 
-# [E1 Reflection and Expression]{style="font-size: 55%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
+# [(E) Examples]{style="font-size: 80%;"} {background-color="#D4EFDF"}
+
+[*Three harnesses in the wild — each one a repository you can open, read, and re-run.*]{style="font-size: 70%;"}
+
+::: {style="font-size: 68%; width: 100%;"}
+[**caseload-forecast-demo**](https://caseload-forecast-demo-site.vercel.app/){target="_blank"} — a forecasting workflow published as a browsable site, showing how a projection is built, checked, and explained.
+
+[**absent-from-chronic**](https://absent-from-chronic-site.vercel.app/content/index.html){target="_blank"} — a full research engagement, from raw survey files to modelled findings, with every pipeline and report step on display.
+
+[**quick-start-template**](https://github.com/govalta/quick-start-template){target="_blank"} — the scaffold the other two grew from, so a new project starts with the harness already in place.
+:::
+
+
+## [E1 Reflection and Expression]{style="font-size: 55%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
 
 ::: {.columns}
 ::: {.column width="40%"}
@@ -278,7 +347,7 @@ format:
 :::
 :::
 
-# [E2 Focus and Learning]{style="font-size: 55%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
+## [E2 Focus and Learning]{style="font-size: 55%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
 
 [**E2** Agent exists to help you pay attention, to guide your focus.]{style="font-size: 70%;"}
 
@@ -286,6 +355,15 @@ Ramifications of this principle for harness design:
 
 - The shape of the harness is meant for humans
 - Human learning is agent's success criterion
+
+
+## [E3 Communication Model]{style="font-size: 55%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
+
+[**E3** Knowledge is a conversation about data.]{style="font-size: 70%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/ai-communication-model.png" alt="Communication model showing two humans, each paired with an LLM, exchanging representations of a statistical model" style="max-height: 570px; max-width: 100%; display: block; margin: 0 auto;">
+</div>
 
 
 # {background-color="#FFFFFF"}

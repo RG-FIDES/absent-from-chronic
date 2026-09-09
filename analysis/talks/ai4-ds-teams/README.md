@@ -18,17 +18,19 @@ Services**, 2026-09-09.
 | --- | --- | --- |
 | 1 | Title | new |
 | 2 | About the Audience | `minding-the-agents` slide 2 |
-| 3 | (A) Starting Thoughts | `minding-the-agents` slide 3 (A) |
+| 3 | (A) About the Author | `minding-the-agents` slide 3 (A), retitled |
 | 4 | (A1) Data Analysis as Software | `minding-the-agents` slide 4 (A1) |
-| 5 | (B) What do informaticians do? | `peal-4099` Backdrop |
-| 6 | B1 Motivation for Research Data Warehousing | `peal-4099` |
-| 7 | B2 Dialectic Epistemology for Research Analytics | `peal-4099` |
-| 8 | B3 Communication Model | `minding-the-agents` slide 17 (D3) |
+| 5 | (A2) Reproducible Research | `minding-the-agents` slide 5 (A2) |
+| 6 | (B) Data Science is a Team Sport | `peal-4099` Backdrop, retitled |
+| 7 | B1 Critique of the Standard Model | `peal-4099`, retitled |
+| 8 | B2 Data Science in the Age of Agentic AI | `peal-4099`, retitled |
 | 9 | (C) Scientific Reporting | `minding-the-agents` slide 6 (B) |
 | 10 | (D) Agent Harnesses | `minding-the-agents` slide 10 (C) |
-| 11 | E1 Reflection and Expression | `minding-the-agents` (D1) |
-| 12 | E2 Focus and Learning | `minding-the-agents` (D2) |
-| 13 | Closing — epistemological elephant | `minding-the-agents` slide 18 |
+| 11 | (E) Examples | new |
+| 12 | E1 Reflection and Expression | `minding-the-agents` (D1) |
+| 13 | E2 Focus and Learning | `minding-the-agents` (D2) |
+| 14 | E3 Communication Model | `minding-the-agents` slide 17 (D3) |
+| 15 | Closing — epistemological elephant | `minding-the-agents` slide 18 |
 
 Section letters were resequenced (`B`, `C`, `D`, `E`) so the labels read in order
 in the new arrangement; the body content is otherwise carried over unchanged.
