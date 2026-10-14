@@ -1,0 +1,694 @@
+---
+title: "Absent from Chronic"
+author: "Project Overview"
+date: July 15, 2026
+format:
+  revealjs:
+    theme: serif
+    slide-number: true
+    footer: "Absent from Chronic | Project overview"
+    transition: slide
+    incremental: false
+    smaller: false
+    include-after-body: overview-top-left-anchor.html
+---
+
+# Goals of the Project {background-color="#FEF9E7" style="font-size: 80%;"}
+
+[*[**Absent from Chronic**](https://absent-from-chronic-site.vercel.app) aims to demonstrate a responsible use of AI in reproducible research and emerging tools for collaboration in data science. We encourage the use of AI-assistants to interrogate our research artefacts.*]{style="font-size: 70%;"}
+
+::: {style="font-size: 65%;"}
+| Role | Who | Contributes | Receives |
+| --- | --- | --- | --- |
+| **Data Scientist** | Andriy Koval | Delivers on the request — pipeline, analysis, reporting | A request precise enough to be answerable, and infrastructure that holds |
+| **Researcher** | Marc-André Blanchette | Formulates the information request and judges whether the answer is scientifically meaningful | An analytic product built to the question actually asked |
+| **Support** | Oleksandr Koval | DevOps: environments, harnesses, reproducible builds | Mentorship in data science and analytics |
+:::
+
+[*Each participant gives what they hold and takes what they lack. The project is the medium in which that exchange is tested.*]{style="font-size: 65%;"}
+
+
+## Addressed Topics {background-color="#FEF9E7"  style="font-size: 65%;"}
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+::: {style="font-size: 75%;"}
+
+**Absent from Chronic** Project: 
+
+*What chronic conditions are related to productivity loss?*
+
+*What predictors survive the LASSO penalty?*
+
+Here's a [research proposal](https://absent-from-chronic-site.vercel.app/content/docs/project-proposal.html) — address this information request.
+:::
+
+:::
+
+
+::: {.column width="50%"}
+
+::: {style="font-size: 70%;"}
+1. **Business Context** — the problem worth solving
+2. **Data and Preparation** — how the rectangle was earned
+3. **Model Development** — estimation and selection
+4. **Operationalization** — putting it where it can be used
+5. **Outcomes** — what was produced, what was learned
+6. **Leadership & Project Management** — roles, decisions, accountability
+:::
+
+:::
+
+
+:::
+
+
+# 1. Business Context — Research Question {background-color="#EAF2F8" style="font-size: 55%;"}
+
+[*How do chronic conditions contribute to the loss of productivity?*]{style="font-size: 90%;"}
+
+::: {style="font-size: 90%;"}
+The **Loss of Productivity (LOP)** module of the **Canadian Community Health Survey (CCHS)**
+asks respondents to report the number of days they were absent from work in the previous
+three months for any health reason, including chronic conditions.
+:::
+
+<div style="margin: 0; padding: 0; width: 100%;">
+  <img src="images/eda-5-g0-lop-zero-vs-nonzero.png" alt="Stacked bar showing 70.5 percent of the analytical sample with no missed days and 29.5 percent with at least one missed day, the non-zero segment split into a day-range gradient" style="width: 100%; height: auto; display: block;">
+</div>
+
+[**g0** · [Outcome: LOP Day Decomposition (eda-5)](https://absent-from-chronic-site.vercel.app/content/outcome/day-decomposition.html)]{style="font-size: 70%;"}
+
+## 1. Business Context — Why {background-color="#EAF2F8" style="font-size: 55%;"}
+
+[*Chronic conditions are not rare among working Canadians — they are ordinary.*]{style="font-size: 90%;"}
+
+::: {.columns}
+
+::: {.column width="75%"}
+
+<div style="margin: 0; padding: 0; width: 100%;">
+  <img src="images/eda-61-g12-prevalence-by-cycle.png" alt="Horizontal bar chart of weighted prevalence for seventeen chronic conditions, each shown for the 2010-2011 and 2013-2014 CCHS cycles, led by back problems at roughly 17 percent" style="width: 100%; height: auto; display: block;">
+</div>
+
+[**g12** · [Exposure: Chronic Conditions (eda-61)](https://absent-from-chronic-site.vercel.app/content/predictors/exposure.html)]{style="font-size: 70%;"}
+
+:::
+
+::: {.column width="25%"}
+
+::: {style="font-size: 85%;"}
+**63,843** respondents in the analytic rectangle, representing — once the pooled survey
+weights are applied — **17,844,913** employed Canadians aged 15–75.
+
+Back problems reach roughly **17%**, high blood pressure and migraine near **10%**,
+and the ranking barely moves between the 2010–2011 and 2013–2014 cycles.
+
+A condition carried by one worker in six is a workforce question, not only a clinical one.
+:::
+
+:::
+
+:::
+
+
+## 1. Business Context — Project Objectives {background-color="#EAF2F8" style="font-size: 50%;"}
+
+::: {style="font-size: 100%;"}
+| # | Objective | Delivered as | [Proposal](https://absent-from-chronic-site.vercel.app/content/docs/project-proposal.html) § |
+| --- | --- | --- | --- |
+| 1 | Measure absenteeism and its chronic-condition share | Outcome and sensitivity outcome, both from the LOP module | 4.1 |
+| 2 | Establish which factors predict absenteeism, adjusted | LASSO selection, then negative binomial estimation | 5.4–5.5 |
+| 3 | Test whether predictors differ **by condition** | One model per chronic condition | 5.7 |
+| 4 | Test whether predictors differ **by sex** | Female and male models, compared | 5.9 |
+| 5 | Make the whole chain re-runnable | Reproducible script, raw import to final tables | 6 |
+:::
+
+::: {style="font-size: 80%;"}
+Objectives 1–4 are stated as quantities to be estimated, not as accuracy targets.
+Objective 5 is what makes the other four checkable by someone else.
+:::
+
+
+# 2. Data and Prep — Measure of Interest {background-color="#D6EAF8" style="font-size: 45%;"}
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/eda-71-g23-chronic-vs-other-split.png" alt="Sample partition bar beside two histograms: chronic-absence days for 3,626 respondents and other-only non-chronic absence days for 15,211 respondents" style="width: auto; height: auto; max-width: 100%; max-height: 84vh; object-fit: contain; display: block;">
+</div>
+
+[**g23** · [Outcome: Distribution Shapes (eda-71)](https://absent-from-chronic-site.vercel.app/content/outcome/distribution-shapes.html)]{style="font-size: 70%;"}
+
+
+## 2. Data and Prep — Predictor Set {background-color="#D6EAF8" style="font-size: 70%;"}
+
+::: {style="font-size: 80%;"}
+| Domain      | Included | Excluded | Total | Representative examples                                                        |
+| ----------- | -------: | -------: | ----: | ------------------------------------------------------------------------------ |
+| Exposure | 16 | 1 | 17 | Arthritis<br>Back problems<br>Mood disorder<br>Migraine |
+| Facilitating | 11 | 1 | 12 | Household income<br>Work schedule<br>Occupation<br>Work stress |
+| Needs | 10 | 0 | 10 | Self-perceived health<br>Injured past 12 months<br>Needs help: housework |
+| Predisposing | 12 | 1 | 13 | Age group<br>Sex<br>Education<br>Immigration status |
+:::
+
+::: {style="font-size: 75%;"}
+Candidate counts by Andersen domain. Exclusions are evidentiary, not convenience:
+`cc_copd` is asked only of respondents aged 35+, `has_family_doctor` is optional content
+missing outside Ontario in 2010–2011, and `dhhgage` duplicates the age recode already in the set.
+:::
+
+
+# 3. Model Dev — Scale of the Criterion {background-color="#FDEBD0" style="font-size: 45%;"}
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/eda-5-g04-lop-days-faceted-free.png" alt="Nine faceted frequency histograms of days absent by LOP reason, each facet on independent axes: chronic condition, injury, cold, flu, gastroenteritis, respiratory infection, other infectious disease, other physical or mental health, and the combined total of 18,837 respondents" style="width: auto; height: auto; max-width: 100%; max-height: 84vh; object-fit: contain; display: block;">
+</div>
+
+[**g04** · [Outcome: LOP Day Decomposition (eda-5)](https://absent-from-chronic-site.vercel.app/content/outcome/day-decomposition.html)]{style="font-size: 70%;"}
+
+
+## 3. Model Dev — Link & Transform {background-color="#FDEBD0" style="font-size: 45%;"}
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/eda-71-g32-transform-ecdf.png" alt="Five ECDF panels for the positive part of chronic absence days on raw, square-root, log1p, IHS, and log scales, each with Gaussian and Poisson reference curves" style="width: auto; height: auto; max-width: 100%; max-height: 84vh; object-fit: contain; display: block;">
+</div>
+
+[**g32** · [Outcome: Distribution Shapes (eda-71)](https://absent-from-chronic-site.vercel.app/content/outcome/distribution-shapes.html)]{style="font-size: 70%;"}
+
+
+## 3. Model Dev — Link & Transform {background-color="#FDEBD0" style="font-size: 45%;"}
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/eda-71-g33-density-vs-gaussian.png" alt="Five density panels comparing the empirical distribution of positive chronic absence days against a fitted Gaussian on raw, square-root, log1p, IHS, and log scales" style="width: auto; height: auto; max-width: 100%; max-height: 84vh; object-fit: contain; display: block;">
+</div>
+
+[**g33** · [Outcome: Distribution Shapes (eda-71)](https://absent-from-chronic-site.vercel.app/content/outcome/distribution-shapes.html)]{style="font-size: 70%;"}
+
+
+## 3. Model Dev — Why ZINB {background-color="#FDEBD0" style="font-size: 70%;"}
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+[**What the diagnostics say**]{style="font-size: 85%;"}
+
+::: {style="font-size: 90%;"}
+**Count nature** — days absent is a non-negative integer. `log1p` and `sqrt` can be made to *look* Gaussian, but they distort the mean–variance relationship and complicate back-transformation. A count-native likelihood preserves interpretability.
+
+**Overdispersion** — the heavy right tail and the gap between P90 and P99 put variance far above the mean. Poisson assumes they are equal; the **negative binomial** adds a dispersion parameter that absorbs the excess. Without it, standard errors are artificially narrow.
+
+**Excess zeros from a dual process** — 94.3% of the sample reports zero chronic-absence days, and those zeros are not all alike.
+:::
+
+:::
+
+::: {.column width="50%"}
+
+[**How the model is built — two parts**]{style="font-size: 85%;"}
+
+::: {style="font-size: 90%;"}
+**Part 1 · Inflate (logistic)** — the probability of being a **structural zero**: a worker who could not have generated chronic-absence days at all.
+
+*Who is at risk of any absence?*
+
+**Part 2 · Count (negative binomial, log link)** — the expected number of days **among those at risk**, with dispersion parameter $\theta$.
+
+*Among those at risk, what drives higher day counts?*
+:::
+
+::: {style="font-size: 68%;"}
+Treating both kinds of zero alike under a plain NB underestimates $P(y = 0)$ and biases the count coefficients upward. The mixture separates the two questions inside one model.
+:::
+
+:::
+
+:::
+
+
+# 3. Model Dev — Fitting Conditions {background-color="#FDEBD0" style="font-size: 50%;"}
+
+[*The proposal's §5.4 names four models. They are not four fits — they are **two fits read at two penalties each**. `cv.glmnet` returns an entire path; `lambda.min` and `lambda.1se` are two points on it.*]{style="font-size: 75%;"}
+
+::: {style="font-size: 90%;"}
+| Model                   | Role        | Self-perceived health | Penalty rule   | Columns offered |       λ | Columns kept |
+| ----------------------- | ----------- | --------------------- | -------------- | --------------: | ------: | -----------: |
+| Model 1 | Primary | excluded | `lambda.1se` | 88 | 0.1936 | 10 |
+| Model 2 | Secondary | included | `lambda.1se` | 100 | 0.2128 | 12 |
+| Model 3 | Sensitivity | excluded | `lambda.min` | 88 | 0.0301 | 46 |
+| Model 4 | Sensitivity | included | `lambda.min` | 100 | 0.0275 | 57 |
+:::
+
+::: {.columns style="font-size: 66%;"}
+
+::: {.column width="50%"}
+**The two lambdas**
+
+`lambda.min` minimises cross-validated deviance — permissive, keeps everything that helps prediction.
+
+`lambda.1se` is the largest penalty within one standard error of that minimum — parsimonious, keeps only what CV can defend.
+:::
+
+::: {.column width="50%"}
+**The perceived-health toggle**
+
+Three self-rated health measures are withheld from Models 1 and 3 by design: the proposal expects them to absorb signal carried by the individual conditions.
+
+Withholding them makes the design matrix 88 columns wide; offering them makes it 100.
+:::
+
+:::
+
+::: {style="font-size: 62%;"}
+Because the penalties are read off one path, the parsimonious and permissive specifications are **nested**, not merely similar.
+:::
+
+
+## 3. Model Dev — Cross-Validated Deviance {background-color="#FDEBD0" style="font-size: 65%;"}
+
+
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/model-1-g2-cv-curves.png" alt="Two side-by-side line charts of five-fold cross-validated Poisson deviance against lambda on a log scale with a one-standard-error band, dashed markers for lambda.min and lambda.1se, perceived health excluded at left and included at right" style="width: 100%; height: auto; max-height: 80vh; object-fit: contain; display: block;">
+</div>
+
+[**g2** · [Variable Selection with Lasso (model-1)](https://absent-from-chronic-site.vercel.app/content/model/variable-selection.html)]{style="font-size: 70%;"}
+
+::: {style="font-size: 75%;"}
+Both curves are **shallow to the left of their minima**. That flatness is what makes the one-standard-error rule bite: across a wide band of penalties, cross-validation genuinely cannot tell the models apart.
+:::
+
+## 3. Model Dev — Coefficient Paths {background-color="#FDEBD0" style="font-size: 45%;"}
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/model-1-g3-paths.png" alt="Two coefficient-path plots, each thin line a design column's penalised Poisson coefficient against lambda on a log scale, coloured by Andersen domain, with dashed lines marking the two penalty rules" style="width: 100%; height: auto; max-height: 80vh; object-fit: contain; display: block;">
+</div>
+
+[**g3** · [Variable Selection with Lasso (model-1)](https://absent-from-chronic-site.vercel.app/content/model/variable-selection.html)]{style="font-size: 70%;"}
+
+::: {style="font-size: 100%;"}
+Same 48,967 respondents in both panels; they differ only in what was offered.<br> Needs and Exposure survive furthest to the right — they are the last to be shrunk to zero.
+:::
+
+
+# 3. Model Dev — What Survived {background-color="#FDEBD0" style="font-size: 50%;"}
+
+::: {.columns}
+
+::: {.column width="58%"}
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/model-1-g4-selection-grid.png" alt="Selection grid showing which exposure, predisposing, facilitating, and needs variables were retained or eliminated by the LASSO penalty across four model specifications" style="width: 100%; height: auto; max-height: 85vh; object-fit: contain; display: block;">
+</div>
+
+[**g4** · [Variable Selection with Lasso (model-1)](https://absent-from-chronic-site.vercel.app/content/model/variable-selection.html)]{style="font-size: 60%;"}
+
+:::
+
+::: {.column width="42%"}
+
+::: {style="font-size: 75%;"}
+| Model   | Perceived health | Penalty      | Offered | Retained | Variables |
+| ------- | ---------------- | ------------ | ------: | -------: | --------: |
+| Model 1 | excluded | `lambda.1se` | 88 | 10 | 10 |
+| Model 2 | included | `lambda.1se` | 100 | 12 | 9 |
+| Model 3 | excluded | `lambda.min` | 88 | 46 | 38 |
+| Model 4 | included | `lambda.min` | 100 | 57 | 42 |
+:::
+
+::: {style="font-size: 90%;"}
+One expectation is **inverted**. The proposal reasoned that offering self-rated health would *shrink* the retained set. Absorption does occur — the exposure domain loses variables — but the three perceived-health measures themselves enter, and they more than replace what they displaced.
+:::
+
+:::
+
+:::
+
+
+## 3. Model Dev — Two Other Scenarios {background-color="#FDEBD0" style="font-size: 45%;"}
+
+[*The proposal asks the same selection procedure to run twice more: **inside each chronic condition** (§5.7–5.8) and **separately for women and men** (§5.9–5.10).*]{style="font-size: 105%;"}
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+::: {style="font-size: 80%;"}
+**Model 2 — condition-specific.** Seventeen subgroups, one model each. Reading *down* a column gives one disease's verdict; reading *across* a row finds variables that predict absence **whatever** the condition — needing help with errands, meals and housework, mood disorder, migraine, back problems, marital status.
+:::
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/model-2-g4-selection-grid.png" alt="Selection grid across seventeen condition-specific models, rows are candidate variables grouped by Andersen domain and columns are chronic conditions ordered by subgroup size" style="width: 100%; height: auto; max-height: 66vh; object-fit: contain; display: block;">
+</div>
+
+[**g4** · [Condition-Specific Models (model-2)](https://absent-from-chronic-site.vercel.app/content/model/condition-specific-models.html)]{style="font-size: 90%;"}
+
+
+
+:::
+
+::: {.column width="50%"}
+::: {style="font-size: 75%;"}
+**Model 3 — sex-stratified.** Female against male within each of the four specifications. Under the parsimonious penalty both sexes converge on a short shared list; only under `lambda.min` does the divergence Section 5.9 asks about become visible — and much of it sits in the *Predisposing* and *Facilitating* domains, not in the diseases.
+:::
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/model-3-g4-selection-grid.png" alt="Selection grid comparing retained variables for female and male respondents within each of the four specifications" style="width: 100%; height: auto; max-height: 66vh; object-fit: contain; display: block;">
+</div>
+
+[**g4** · [Sex-Stratified Models (model-3)](https://absent-from-chronic-site.vercel.app/content/model/sex-stratified-models.html)]{style="font-size: 90%;"}
+
+
+
+:::
+
+:::
+
+
+## 3. Model Dev — Model Performance {background-color="#FDEBD0" style="font-size: 45%;"}
+
+::: {.columns}
+
+::: {.column width="52%"}
+
+::: {style="font-size: 70%;"}
+| Model | Terms | Held-out C | McFadden $R^2$ | RMSE | Terms when selection re-runs per fold |
+| ------- | ----: | ---------: | -------------: | ---: | ------------------------------------: |
+| Model 1 | 10 | 0.613 | 0.019 | 4.02 | 8 – 38 |
+| Model 2 | 15 | 0.630 | 0.027 | 3.98 | 15 – 31 |
+| Model 3 | 67 | 0.640 | 0.021 | 4.23 | 68 – 83 |
+| Model 4 | 81 | 0.653 | 0.027 | 4.46 | 81 – 91 |
+:::
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/model-1-g6-cv-spread.png" alt="Four panels of dot plots showing held-out RMSE, MAE, McFadden R-squared and C-statistic for each of the four models, with individual folds and their mean under a fixed term set and under selection re-run inside each fold" style="width: 100%; height: auto; max-height: 62vh; object-fit: contain; display: block;">
+</div>
+
+[**g6** · [Variable Selection with Lasso (model-1)](https://absent-from-chronic-site.vercel.app/content/model/variable-selection.html)]{style="font-size: 80%;"}
+
+
+
+:::
+
+::: {.column width="48%"}
+
+::: {style="font-size: 92%;"}
+
+- **Discrimination is modest.** Held-out C climbs only from 0.613 to 0.653 as the model grows from 10 terms to 81. Eight times the complexity buys four points of ordering.
+- **The C-statistic is narrower than it looks.** With 69.3% of respondents at zero days, only **49.1%** of respondent pairs are comparable. C measures ordering *among those who differ in days absent* — not absence against none.
+- **McFadden $R^2$ of 0.02–0.03** is small but not anomalous for individual-level count data; the model describes population-level gradients, not individual futures.
+- **RMSE gets worse as terms are added** — 4.02 for Model 1 against 4.46 for Model 4. The larger specifications fit the tail, not the mass.
+- **Selection cost almost nothing in optimism.** Fixed term set and selection-re-run differ in the third or fourth decimal, several with the wrong sign. At ~49,000 respondents, selecting on the full sample is nearly free.
+- **But the selected set is unstable.** Model 1 names 10 variables on the full sample and between **8 and 38** across training folds. *Which* variables LASSO named is substantially a function of which four-fifths it saw.
+- **Between-fold spread is the honest error bar.** A gap between two models smaller than the scatter within either of them is not a difference.
+
+:::
+
+:::
+
+:::
+
+
+# 4. Operationalization — Pipeline ([see Guide](https://absent-from-chronic-site.vercel.app/content/pipeline/pipeline-guide.html)) {background-color="#EBDEF0" style="font-size: 45%;"}
+
+<div style="margin: 0; padding: 0; width: 100%;">
+  <img src="images/pipeline-architecture.jpg" alt="Left-to-right flowchart of the CCHS absenteeism pipeline: two SPSS source files feed Lane 0 metadata extraction and Lane 1 ferry transport, whose SQLite output feeds Lane 2 ellis transformation, whose outputs feed Lane 3 tests" style="width: 100%; height: auto; max-height: 52vh; object-fit: contain; display: block;">
+</div>
+
+::: {.columns style="font-size: 82%;"}
+
+::: {.column width="25%"}
+**Lane 0 · Metadata**
+
+`codebook-variable-labels.csv`
+`codebook-value-labels.csv`
+`codebook-cycle-comparison.csv`
+`codebook-research-vars-check.csv`
+:::
+
+::: {.column width="25%"}
+**Lane 1 · Ferry**
+
+`cchs-1.sqlite` — `cchs_2010`, `cchs_2014`
+`cchs-1-ferry/*.parquet`
+`INPUT-manifest.md`
+:::
+
+::: {.column width="25%"}
+**Lane 2 · Ellis**
+
+`cchs-2.sqlite` — `cchs_analytic`, `sample_flow`
+`cchs_analytic.parquet` (63,843 × 70)
+`sample_flow.parquet`
+`CACHE-manifest.md`
+:::
+
+::: {.column width="25%"}
+**Lane 3 · Test**
+
+24 assertions — artifact existence, SQLite-to-parquet parity, data quality, sample-flow validation
+`pipeline-validation.dcf`
+:::
+
+:::
+
+
+## 4. Operationalization — Version Control {background-color="#EBDEF0" style="font-size: 42%;"}
+
+[*Version control is not "the code is in Git." It is a chain in which every displayed number traces to a script, every script to a declared input, and every change to a dated record. Let's exemplify with specific scenario: on **2026-08-01** the pipeline admitted a variable it had previously reported as unavailable.*]{style="font-size: 105%;"}
+
+::: {style="font-size: 88%;"}
+| # | Hop | Artifact | What the record says |
+| ---: | ------------------- | ---------------------- | ------------------------------------------------------------------------------ |
+| 1 | Claim retracted | `CACHE-manifest.md` | "No house-ownership construct exists in the PUMF." *That claim was wrong and has been retracted.* |
+| 2 | Input verified | `INPUT-manifest.md` | `DHH_OWN` present in both cycles; 99.74% coverage; every province × cycle cell above 99.3% |
+| 3 | Hazard declared | `INPUT-manifest.md` | Encoding differs by cycle — 2010–11 stores not-stated as system missing, 2013–14 as codes 7 / 8 / 9 |
+| 4 | Transformation written | `2-ellis.R` | `1 → Owner`, `2 → Renter`, everything else `→ NA` — explicitly *not* `!= 1 ~ "Renter"` |
+| 5 | Contract updated | `CACHE-manifest.md` | New row `home_ownership` ← `DHH_OWN`; Owner 50,101 / Renter 13,576 |
+| 6 | Shape restated | `pipeline.md` | Analytic table 63,843 × **70** — 70 columns since the admission; 69 before |
+| 7 | Re-verified | `3-test-ellis-cache.R` | Lanes 0–3 re-run; 24 assertions, **0 failed** |
+:::
+
+::: {style="font-size: 95%;"}
+All seven artefacts are mirrored into the site's Appendix, so the trace can be checked **without visiting the source repository**. The change was not finished when the recode compiled — it was finished when the manifest, the column count, and the assertion suite all agreed again. The fidelity audit's current status is reported as **WARN, not PASS**, because a check that never fails is not a check.
+:::
+
+
+## 4. Operationalization — Harness {background-color="#EBDEF0" style="font-size: 45%;"}
+
+::: {.columns}
+
+::: {.column width="33%"}
+
+**Pipeline Orchestra**
+
+[*Engineering: raw data → trustworthy rectangle*]{style="font-size: 80%;"}
+
+::: {style="font-size: 100%;"}
+**Agent** `@pipeline-engineer`
+
+**Writes to** `manipulation/`
+
+**Flow** source → ferry → ellis → served
+
+**Governs** transport, transformation, and validation of incoming data
+
+**Accountability** INPUT-manifest records what arrived; CACHE-manifest records what is served
+:::
+:::
+
+::: {.column width="33%"}
+
+**Composing Orchestra**
+
+[*Reporting: clean data → analytical artifact*]{style="font-size: 80%;"}
+
+::: {style="font-size: 100%;"}
+**Agent** `@report-composer`
+
+**Writes to** `analysis/`
+
+**Flow** contract → `.R` laboratory → `.qmd` publication
+
+**Governs** monothematic engagement: one question, one folder, one artifact family
+
+**Accountability** report-contract anchors scope; artifacts are numbered and inventoried
+:::
+:::
+
+::: {.column width="33%"}
+
+**Publishing Orchestra**
+
+[*Publishing: existing artifacts → curated site*]{style="font-size: 80%;"}
+
+::: {style="font-size: 100%;"}
+**Agents** `@interviewer` + `@writer`
+
+**Writes to** `_frontend-N/`
+
+**Flow** RAW → EDITED (`content/`) → PRINTED (`_site/`)
+
+**Governs** editorial selection, audience register, and protocol fidelity
+
+**Accountability** TRANSFORM_LOG records every change; fidelity report is the gate
+:::
+:::
+
+:::
+
+::: {style="font-size: 80%;"}
+Three agent harnesses, one per workspace directory, each with its own agent, its own flow, and its own accountability artefact. They are described at length in a companion deck, [**Minding the Agents**](https://absent-from-chronic-site.vercel.app/content/docs/minding-the-agents.html), which walks each orchestra through its full cycle.
+:::
+
+
+# 5. Outcomes — Three Takeaways {background-color="#FADBD8" style="font-size: 60%;"}
+
+::: {style="font-size: 110%;"}
+
+- **Function beats diagnosis.** Needing help with errands (RR **2.48**) outranks every chronic condition in the model.
+
+<br>
+
+- **Mind and pain, not organ.** Mood disorder (**2.12**), bowel disorder (**1.65**), migraine (**1.63**), back problems (**1.44**) survive — hypertension, diabetes, heart disease, cancer do not.
+
+<br>
+
+- **The ceiling is the finding.** McFadden under **0.04**, held-out C of **0.61**. Forty-eight variables of cross-sectional self-report explain very little of who misses work.
+
+:::
+
+
+## 5. Outcomes — Everything on One Row Axis {background-color="#FADBD8" style="font-size: 42%;"}
+
+[*What predictors exist, how each relates to the outcome on its own, which survive the penalty, and what they estimate once fitted among the survivors — five panels, one row order, one x window.*]{style="font-size: 105%;"}
+
+<div style="margin: 0; padding: 0; width: 100%; display: flex; align-items: center; justify-content: center;">
+  <img src="images/eda-81-g11-all-specifications.png" alt="Five aligned forest panels sharing one row axis: a bivariate panel from model-00 with one model per predictor, then Models 1 through 4, with rows grouped by Andersen domain — Exposure, Predisposing, Facilitating, Needs, and Survey design — and rate ratios on a log scale" style="width: 100%; height: auto; max-height: 68vh; object-fit: contain; display: block;">
+</div>
+
+[**g11** · [Story 1: Reading the Four Models (eda-81)](https://absent-from-chronic-site.vercel.app/content/analysis/story-1.html)]{style="font-size: 80%;"}
+
+::: {style="font-size: 95%;"}
+A variable a specification declined has **no estimate in its panel** — selection is therefore visible without spending a column on it. A blank row was offered and refused; a grey cross was never shown. The axis is `log10`: the penalty acts on $\beta$, so `RR = 0.5` and `RR = 2.0` cost it exactly the same.
+:::
+
+
+## 5. Outcomes — Limitations & Future Directions {background-color="#FADBD8" style="font-size: 42%;"}
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+**Limitations**
+
+::: {style="font-size: 100%;"}
+
+- **No causal claim.** Condition status and days absent are reported in the same interview. No further modelling of two cross-sections changes that.
+- **No variance instrument as specified.** The proposal asks for 500 bootstrap replicate weights; CCHS carries them only from the 2015 cycle. Three substitutes are reported, each a **lower bound** on the understatement.
+- **The selected set is unstable.** 10 variables on the full sample, **8 to 38** across training folds. "The variables LASSO selected" is not "the variables LASSO would select."
+- **Elimination ≠ irrelevance.** With 63–93% comorbidity overlap, the likely reading of a dropped term is that a correlated neighbour crowded it out.
+- **Nineteen requested, seventeen mapped.** The manifest records the shortfall rather than rounding it off.
+- **24% dropped to complete cases** — currently the largest untested threat to external validity.
+- **Not a prediction instrument.** C of 0.61 is no basis for screening, forecasting, or targeting.
+
+:::
+
+:::
+
+::: {.column width="50%"}
+
+**Future Directions** — *in the order the argument implies*
+
+::: {style="font-size: 100%;"}
+
+1. **Elastic net over a grid of $\alpha$.** The highest-value single change: comorbidity is exactly the situation where L1 misbehaves. Converts a binary retained-or-dropped verdict into a graded one.
+2. **Two-part / hurdle decomposition.** Separates *whether* a worker is absent from *how long*. Non-zero share and mean days do not move together across subgroups.
+3. **A forest.** Settles the ceiling question — same concordance means the limit belongs to the data; better means there is interaction structure the additive form cannot see.
+4. **Condition burden and clusters as exposures.** Workers with chronic fatigue syndrome carry 3.3 other conditions on average.
+
+The first three are each **one script on the existing frame**; the fourth needs one Ellis pass.
+
+**What cannot be fixed from here:** the direction of the association. That needs longitudinal linkage or an administrative absence record — not a better estimator.
+
+:::
+
+:::
+
+:::
+
+
+# 6. Leadership & Project Management {background-color="#D4EFDF" style="font-size: 42%;"}
+
+::: {.columns}
+
+::: {.column width="46%"}
+
+::: {style="font-size: 88%;"}
+| Role | Who | Contributes | Receives |
+| --- | --- | --- | --- |
+| **Data Scientist** | Andriy Koval | Delivers on the request — pipeline, analysis, reporting | A request precise enough to be answerable, and infrastructure that holds |
+| **Researcher** | Marc-André Blanchette | Formulates the information request and judges whether the answer is scientifically meaningful | An analytic product built to the question actually asked |
+| **Support** | Oleksandr Koval | DevOps: environments, harnesses, reproducible builds | Mentorship in data science and analytics |
+:::
+
+::: {style="font-size: 92%;"}
+Three collaborators, three institutions, three lanes. Nobody reports to anybody. What holds the project together is not authority but **written interfaces** — the proposal, the accord, and the publishing contract.
+:::
+
+:::
+
+::: {.column width="54%"}
+
+::: {style="font-size: 92%;"}
+
+- **The plan was written before the data was opened.** The proposal fixes variables, exclusion order, four LASSO specifications *and their anticipated counts* (16 / 9 / 32 / 33). A plan that cannot be failed against is not a plan — this one can, and in two places it was.
+- **Risk was built into the run, not into a register.** No risk register exists, and none was written retrospectively. Instead: **24 assertions** in the last lane of every execution, a manifest-versus-Parquet validation skill, a two-tier harmonisation white-list, and backend–frontend separation that keeps microdata out of the site.
+- **The stakeholder test is what happens when the data refuses.** §5.3/5.5/5.7/5.9 require 500 bootstrap replicate weights; the 2010 and 2014 PUMFs carry none. §2.2 names 19 conditions; 17 map. Both shortfalls are written where a reader of the results meets them, not in a footnote.
+- **The custodian has no lane and a veto.** Statistics Canada's terms of use are why `data-private/` exclusion is a control rather than a housekeeping preference.
+- **Lessons.** *The interface is the deliverable* — every blocked lane traced to a handover that lived as an understanding rather than a file. *A control that has never failed is not yet evidence* — the assertion suite became load-bearing only once it forced a re-verification.
+- **What I would do differently.** Test the variance instrument before committing to the cycles; separate selection from estimation at the design stage; pin the environment exactly rather than by floor.
+
+:::
+
+:::
+
+:::
+
+
+# Thank You!
+
+[Questions? Comments?]{style="font-size: 150%;"}
+
+[*The authors thank Statistics Canada for the Canadian Community Health Survey, and the Canadian Research Data Centre Network for access to the Public Use Microdata Files.*]{style="font-size: 90%;"}
+
+
+# Appendix
+
+## Knowledge is a conversation {background-color="#FFFFFF" style="font-size: 80%;"}
+
+[*The New Model of Communication*]{style="font-size: 70%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/ai-communication-model.png" alt="Human author and human reader, each paired with an LLM, communicating through shared dialects of data expression" style="max-height: 80vh; max-width: 100%; display: block; margin: 0 auto;">
+</div>
+
+## Varieties of Analytic Experience{background-color="#FFFFFF" style="font-size: 80%;"}
+
+[*Lies that helps us see the truth*]{style="font-size: 70%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/dialects-data-expression.jpg" alt="Seven representations of the same longitudinal model: tabular, algebraic, graphical, semantic, syntactic, numeric, and schematic" style="max-height: 70vh; max-width: 100%; display: block; margin: 0 auto;">
+</div>
+
+## {background-color="#FFFFFF"}
+
+<div style="width: 100%; text-align: right; font-size: 80%;">
+  <div style="text-align: left;"><em>People who see only one side of things engage in quarrels and disputes</em></div>
+  <div style="text-align: left;"><em>(Udana 6.4)</em></div>
+</div>
+
+<div style="margin: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 660px;">
+  <img src="images/Blind_men_and_elephant3.jpg" alt="Epistemological elephant" style="max-height: 100%; max-width: 100%; width: auto; height: auto; display: block;">
+</div>
