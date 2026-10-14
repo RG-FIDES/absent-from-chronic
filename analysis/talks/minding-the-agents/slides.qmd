@@ -7,7 +7,9 @@ format:
   revealjs:
     theme: serif
     slide-number: true
-    footer: "Andriy Koval | minding-the-agents | 2026-07-13"
+    footer: "Andriy Koval | Minding the Agents | [BBMC OUHSC](https://www.ouhsc.edu/bbmc/index.html) | 2026-07-13"
+    template-partials:
+      - title-slide.html
     transition: slide
     incremental: false
     smaller: false
@@ -17,7 +19,7 @@ format:
 
 
 
-# [About the Audience]{style="font-size: 80%;"}
+# [(A) About the Audience]{style="font-size: 80%;"}
 
 ::: {style="font-size: 80%;"}
 - those who need to analyse data to answer research questions
@@ -25,7 +27,8 @@ format:
 - analysts who learned to code | coders who learned to analyze 
 :::
 
-# [(A) Starting Thoughts]{style="font-size: 80%;"}
+
+## [(A1) About the Author]{style="font-size: 80%;"}
 
 ::: {.columns}
 ::: {.column width="35%"}
@@ -36,7 +39,7 @@ format:
   </a>
 </div>
 
-::: 
+:::
 ::: {.column width="65%" style="font-size: 58%;"}
 
 > The first principle I propose is that our Mission, as users and creators of
@@ -54,113 +57,148 @@ format:
 :::
 
 
-## [(A1) Data Analysis as Software]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
+## [(A2) Data Analysis as Software]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
 
 <style>
-.book-grid .book-cell {
+/* Sized in px against the 1122 x 794 reveal canvas so the grid survives the
+   decktape capture at any window size. */
+.a1-grid {
+  display: grid;
+  gap: 0.2rem 0.4rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: 610px;
+  margin: 0.2rem auto 0;
+  width: 70%;
+}
+
+.a1-grid .book-cell {
   align-items: center;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  justify-content: center;
+  justify-content: flex-start;
+  min-height: 0;
 }
 
-.book-grid .book-cell .book-year {
-  flex: 0 0 auto;
-  font-size: 0.75em;
+.a1-grid .book-year {
+  font-size: 0.55em;
   font-weight: bold;
-  line-height: 1.3;
-  margin: 0 0 0.2rem 0;
+  line-height: 1.1;
+  margin: 0 0 0.1rem 0;
 }
 
-.book-grid .book-cell > p {
-  align-items: center;
-  display: flex;
-  flex: 0 0 auto;
-  justify-content: center;
+.a1-grid .book-cell figure,
+.a1-grid .book-cell figure > p,
+.a1-grid .book-cell a {
+  display: block;
   margin: 0;
-  width: 100%;
-}
-
-.book-grid .book-cell a {
-  align-items: center;
-  display: flex;
-  justify-content: center;
-  width: 100%;
+  text-align: center;
 }
 
 .a1-grid .book-cell img {
-  display: block;
-  height: 27vh !important;
+  display: inline-block;
+  height: auto !important;
   margin: 0;
-  max-height: 27vh !important;
-  max-width: 100% !important;
-  object-fit: contain !important;
-  width: auto !important;
-}
-
-.a2-grid .book-cell img {
-  display: block;
-  height: 33vh !important;
-  margin: 0;
-  max-height: 33vh !important;
+  max-height: 262px !important;
   max-width: 100% !important;
   object-fit: contain !important;
   width: auto !important;
 }
 </style>
 
-::: {.book-grid .a1-grid .nostretch style="width: 78%; height: 68vh; margin: 0.2rem auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.2rem;"}
-::: {.book-cell style="min-height: 0; overflow: hidden;"}
+::: {.a1-grid .nostretch}
+::: {.book-cell}
 <div class="book-year">2005</div>
-[![](images/books/wilkinson-2005-grammar-of-graphics.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=Leland+Wilkinson+Grammar+of+Graphics){target="_blank"}
+[![](images/books/wilkinson-2005-grammar-of-graphics.jpg){.nostretch}](https://www.amazon.ca/s?k=Leland+Wilkinson+Grammar+of+Graphics){target="_blank"}
 :::
 
-::: {.book-cell style="min-height: 0; overflow: hidden;"}
+::: {.book-cell}
 <div class="book-year">1985</div>
-[![](images/books/cleveland-1985-elements-graphing-data.png){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=William+Cleveland+Elements+of+Graphing+Data){target="_blank"}
+[![](images/books/cleveland-1985-elements-graphing-data.png){.nostretch}](https://www.amazon.ca/s?k=William+Cleveland+Elements+of+Graphing+Data){target="_blank"}
 :::
 
-::: {.book-cell style="min-height: 0; overflow: hidden;"}
+::: {.book-cell}
 <div class="book-year">1983</div>
-[![](images/books/chambers-1983-graphical-methods.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=John+Chambers+Graphical+Methods+for+Data+Analysis){target="_blank"}
+[![](images/books/chambers-1983-graphical-methods.jpg){.nostretch}](https://www.amazon.ca/s?k=John+Chambers+Graphical+Methods+for+Data+Analysis){target="_blank"}
 :::
 
-::: {.book-cell style="min-height: 0; overflow: hidden;"}
+::: {.book-cell}
 <div class="book-year">1983</div>
-[![](images/books/tufte-1983-visual-display.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=Edward+Tufte+Visual+Display+of+Quantitative+Information){target="_blank"}
+[![](images/books/tufte-1983-visual-display.jpg){.nostretch}](https://www.amazon.ca/s?k=Edward+Tufte+Visual+Display+of+Quantitative+Information){target="_blank"}
 :::
 
-::: {.book-cell style="min-height: 0; overflow: hidden;"}
+::: {.book-cell}
 <div class="book-year">1977</div>
-[![](images/books/tukey-1977-eda.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=John+Tukey+Exploratory+Data+Analysis){target="_blank"}
+[![](images/books/tukey-1977-eda.jpg){.nostretch}](https://www.amazon.ca/s?k=John+Tukey+Exploratory+Data+Analysis){target="_blank"}
 :::
 
-::: {.book-cell style="min-height: 0; overflow: hidden;"}
+::: {.book-cell}
 <div class="book-year">1925</div>
-[![](images/books/fisher-1925-statistical-methods.jpeg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://www.amazon.ca/s?k=R+A+Fisher+Statistical+Methods+for+Research+Workers){target="_blank"}
+[![](images/books/fisher-1925-statistical-methods.jpeg){.nostretch}](https://www.amazon.ca/s?k=R+A+Fisher+Statistical+Methods+for+Research+Workers){target="_blank"}
 :::
 :::
 
 
+## [(A3) Reproducible Research]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
 
+<style>
+.a2-grid {
+  display: grid;
+  gap: 0.2rem 0.8rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 520px;
+  margin: 0.4rem auto 0;
+  width: 94%;
+}
 
-##  [(A2) Reproducible Research]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
+.a2-grid .book-cell {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+}
 
-::: {.book-grid .a2-grid .nostretch style="width: 78%; height: 40vh; margin: 0.2rem auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(1, minmax(0, 1fr)); gap: 0.35rem 0.2rem;"}
-::: {.book-cell style="min-height: 0; overflow: hidden;"}
+.a2-grid .book-year {
+  font-size: 0.55em;
+  font-weight: bold;
+  line-height: 1.1;
+  margin: 0 0 0.15rem 0;
+}
+
+.a2-grid .book-cell figure,
+.a2-grid .book-cell figure > p,
+.a2-grid .book-cell a {
+  display: block;
+  margin: 0;
+  text-align: center;
+}
+
+.a2-grid .book-cell img {
+  display: inline-block;
+  height: auto !important;
+  margin: 0;
+  max-height: 470px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  width: auto !important;
+}
+</style>
+
+::: {.a2-grid .nostretch}
+::: {.book-cell}
 <div class="book-year">2009</div>
-[![](images/books/wickham-2009-ggplo2.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://ggplot2-book.org/){target="_blank"}
+[![](images/books/wickham-2009-ggplo2.jpg){.nostretch}](https://ggplot2-book.org/){target="_blank"}
 :::
 
-::: {.book-cell style="min-height: 0; overflow: hidden;"}
+::: {.book-cell}
 <div class="book-year">2013</div>
-[![](images/books/xie-2013-knitr.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://github.com/yihui/knitr-book){target="_blank"}
+[![](images/books/xie-2013-knitr.jpg){.nostretch}](https://github.com/yihui/knitr-book){target="_blank"}
 :::
 
-::: {.book-cell style="min-height: 0; overflow: hidden;"}
+::: {.book-cell}
 <div class="book-year">2017</div>
-[![](images/books/wickham-2017-r4ds.jpg){.nostretch style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 0;"}](https://r4ds.had.co.nz/){target="_blank"}
+[![](images/books/wickham-2017-r4ds.jpg){.nostretch}](https://r4ds.had.co.nz/){target="_blank"}
 :::
 :::
 

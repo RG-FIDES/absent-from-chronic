@@ -1,6 +1,6 @@
 ---
 title: "AI for Data Science Teams"
-subtitle: "Building Harnesses for Reproducible Analytics"
+subtitle: "Rethinking Collaboration in Reproducible Analytics "
 author: "Andriy Koval"
 date: "2026-09-09"
 format:
@@ -18,15 +18,17 @@ format:
     include-after-body: overview-top-left-anchor.html
 ---
 
-# [About the Audience]{style="font-size: 80%;"}
+
+# [(A) About the Audience]{style="font-size: 80%;"}
 
 ::: {style="font-size: 80%;"}
 - those who need to analyse data to answer research questions
 - those who need to reproduce their analytic solutions
-- analysts who learned to code | coders who learned to analyze
+- analysts who learned to code | coders who learned to analyze 
 :::
 
-# [(A) About the Author]{style="font-size: 80%;"}
+
+## [(A1) About the Author]{style="font-size: 80%;"}
 
 ::: {.columns}
 ::: {.column width="35%"}
@@ -55,7 +57,7 @@ format:
 :::
 
 
-## [(A1) Data Analysis as Software]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
+## [(A2) Data Analysis as Software]{.nostretch style="font-size: 80%; margin-bottom: 0;"}
 
 <style>
 /* Sized in px against the 1122 x 794 reveal canvas so the grid survives the
@@ -137,7 +139,7 @@ format:
 :::
 
 
-## [(A2) Reproducible Research]{.nostretch style="font-size: 52%; margin-bottom: 0;"}
+## [(A3) Reproducible Research]{.nostretch style="font-size: 80%; margin-bottom: 0;"}
 
 <style>
 .a2-grid {
@@ -201,15 +203,15 @@ format:
 :::
 
 
-# (B) Data Science is a Team Sport {background-color="#F4F6F6" style="font-size: 50%;"}
+# (B) Data Science is a Team Sport {background-color="#FFFFFF" style="font-size: 70%;"}
 
-[*What is the rulebook? How do we collaborate and teamwork in reproducible research?*]{style="font-size: 110%;"}
+[*What is the rulebook? How do we collaborate and teamwork in reproducible research?*]{style="font-size: 100%;"}
 
 <div style="margin: 0; text-align: center;">
   <img src="images/motivation-data-warehousing.jpg" alt="Traditional analytic cycle: manager, analyst, and business intelligence exchanging spreadsheets and documents around a database" style="max-height: 560px; max-width: 100%; display: block; margin: 0 auto;">
 </div>
 
-## B1 Critique of the Standard Model {background-color="#F4F6F6" style="font-size: 80%;"}
+## (B1) Critique of the Standard Model {background-color="#FFFFFF" style="font-size: 80%;"}
 
 [*Warehousing data for research removes some bottlenecks but calls for new skills and roles.*]{style="font-size: 70%;"}
 
@@ -217,7 +219,7 @@ format:
   <img src="images/research-data-warehousing.jpg" alt="Side-by-side comparison of the traditional analytic cycle and the research data warehousing cycle with writer, scientists, and engineer" style="max-height: 560px; max-width: 100%; display: block; margin: 0 auto;">
 </div>
 
-## B2 Data Science in the Age of Agentic AI {background-color="#F4F6F6" style="font-size: 65%;"}
+## (B2) Data Science in the Age of Agentic AI {background-color="#FFFFFF" style="font-size: 65%;"}
 
 [*Unignorable disruption. What are your examples? Wins? Wishes?*]{style="font-size: 90%;"}
 
@@ -230,16 +232,17 @@ format:
 
 [*Three territories of the reporting workflow, each solving a distinct problem.*]{style="font-size: 80%;"}
 
-::: {style="font-size: 80%; width: 100%;"}
-**C1** [Manipulation]{style="color: red;"} — Raw data arrives in the shape of its source, not of our question; [`./manipulation`]{style="color: red;"} is where we reshape it and earn a trustworthy rectangle.
-
-**C2** [Analysis]{style="color: red;"} — Data does not speak on its own; [`./analysis`]{style="color: red;"} is where we compose and catalogue the artifacts created during interrogation.
-
-**C3** [Frontend]{style="color: red;"} — Some reports will never face external readers; [`./_frontend-N`]{style="color: red;"} is where we decide what to show, to whom, and how.
+::: {style="font-size: 70%; width: 100%;"}
+| [Manipulation]{style="color: red;"} | [Analysis]{style="color: red;"} | [Frontend]{style="color: red;"} |
+| --- | --- | --- |
+| Raw data arrives in the shape of its source, not of our question; [`./manipulation`]{style="color: red;"} is where we reshape it and earn a trustworthy rectangle. | Data does not speak on its own; [`./analysis`]{style="color: red;"} is where we compose and catalogue the artifacts created during interrogation. | Some reports will never face external readers; [`./_frontend-N`]{style="color: red;"} is where we decide what to show, to whom, and how. |
 :::
 
 
-# [(D) Agent Harnesses]{style="font-size: 80%;"}
+## [(C1) Agent Harnesses]{style="font-size: 80%;"}
+
+
+[*Process in each territory is conducted by a dedicated orchestra*]{style="font-size: 80%;"}
 
 ::: {.columns style="font-size: 80%;"}
 ::: {.column width="33%"}
@@ -301,7 +304,7 @@ format:
 :::
 
 
-# [(E) Examples]{style="font-size: 80%;"} {background-color="#D4EFDF"}
+## [(C2) Examples]{style="font-size: 80%;"} 
 
 [*Three harnesses in the wild — each one a repository you can open, read, and re-run.*]{style="font-size: 70%;"}
 
@@ -314,12 +317,26 @@ format:
 :::
 
 
-## [E1 Reflection and Expression]{style="font-size: 55%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
+
+# [(D) Closing thoughts]{background-color="#D4EFDF"style="font-size: 80%;"}
+
+[*As we approach designing harnesses for scientific reporting, let us consider principles that could/should guide our thinking.*]{style="font-size: 90%;"}
+
+::: {style="font-size: 83%; width: 100%;"}
+**D1** The harness we build is an expression of the objectives we perceive.
+
+**D2** Agent exists to help you pay attention, to guide your focus. 
+
+**D3** Knowledge is a conversation about data.
+:::
+
+
+## [(D1) Reflection and Expression]{style="font-size: 75%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
 
 ::: {.columns}
 ::: {.column width="40%"}
 
-[**E1** The harness we build is an expression of the objectives we perceive.]{style="font-size: 70%;"}
+[D1 *The harness we build is an expression of the objectives we perceive*]{style="font-size: 90%;"}
 
 ::: {style="font-size: 90%;"}
 **Reflection** — skills and templates **will** be shaped by our mental models and cognitive habits, intended or not
@@ -331,15 +348,13 @@ format:
 ::: {.column style="font-size: 80%;"}
 
 [Each script is unique, but united by a common structure.]{style="font-size: 75%;"}
-
 <div style="margin: 0; text-align: center;">
-  <img src="images/internal-script-structure.jpg" alt="Internal script structure mapped onto exposition, development, and recapitulation" style="max-height: 225px; max-width: 100%; width: auto; display: inline-block;">
+  <img src="images/internal-script-structure.jpg" alt="Internal script structure mapped onto exposition, development, and recapitulation" style="max-height: 250px; max-width: 100%; width: auto; display: inline-block;">
 </div>
 
 [Genres, styles, compositional conventions and techniques]{style="font-size: 75%;"}
-
 <div style="margin: 0; text-align: center;">
-  <img src="images/generic-fugal-structure.jpg" alt="Generic fugal structure showing exposition, middle section, final section, and coda across three voices" style="max-height: 200px; max-width: 100%; width: auto; display: inline-block;">
+  <img src="images/generic-fugal-structure.jpg" alt="Generic fugal structure showing exposition, middle section, final section, and coda across three voices" style="max-height: 250px; max-width: 100%; width: auto; display: inline-block;">
   <p style="font-size: 0.62em; margin-top: 0.2em; margin-bottom: 0;">
     Generic fugal structure — <a href="https://composerfocus.com/how-to-write-a-fugue/">composerfocus.com</a>
   </p>
@@ -347,9 +362,9 @@ format:
 :::
 :::
 
-## [E2 Focus and Learning]{style="font-size: 55%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
+## [(D2) Focus and Learning]{style="font-size: 75%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
 
-[**E2** Agent exists to help you pay attention, to guide your focus.]{style="font-size: 70%;"}
+[D2 *Agent exists to help you pay attention, to guide your focus.*]{style="font-size: 90%;"}
 
 Ramifications of this principle for harness design:
 
@@ -357,16 +372,25 @@ Ramifications of this principle for harness design:
 - Human learning is agent's success criterion
 
 
-## [E3 Communication Model]{style="font-size: 55%;"} {background-color="#D4EFDF" style="font-size: 80%;"}
 
-[**E3** Knowledge is a conversation about data.]{style="font-size: 70%;"}
+
+# Knowledge is a conversation {background-color="#FFFFFF" style="font-size: 80%;"}
+
+[*The New Model of Communication*]{style="font-size: 70%;"}
 
 <div style="margin: 0; text-align: center;">
-  <img src="images/ai-communication-model.png" alt="Communication model showing two humans, each paired with an LLM, exchanging representations of a statistical model" style="max-height: 570px; max-width: 100%; display: block; margin: 0 auto;">
+  <img src="images/ai-communication-model.png" alt="Human author and human reader, each paired with an LLM, communicating through shared dialects of data expression" style="max-height: 80vh; max-width: 100%; display: block; margin: 0 auto;">
 </div>
 
+## Varieties of Analytic Experience{background-color="#FFFFFF" style="font-size: 80%;"}
 
-# {background-color="#FFFFFF"}
+[*Lies that helps us see the truth*]{style="font-size: 70%;"}
+
+<div style="margin: 0; text-align: center;">
+  <img src="images/dialects-data-expression.jpg" alt="Seven representations of the same longitudinal model: tabular, algebraic, graphical, semantic, syntactic, numeric, and schematic" style="max-height: 70vh; max-width: 100%; display: block; margin: 0 auto;">
+</div>
+
+## {background-color="#FFFFFF"}
 
 <div style="width: 100%; text-align: right; font-size: 80%;">
   <div style="text-align: left;"><em>People who see only one side of things engage in quarrels and disputes</em></div>
