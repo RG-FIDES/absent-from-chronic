@@ -15,10 +15,10 @@ copy_html <- function(source_rel, dest_subdir, dest_filename) {
   if (!dir.exists(dest_dir)) dir.create(dest_dir, recursive = TRUE)
   dest <- file.path(dest_dir, dest_filename)
   if (file.exists(src)) {
-    file.copy(src, dest, overwrite = TRUE)
+    if (!file.copy(src, dest, overwrite = TRUE)) stop("HTML copy failed: ", src)
     message("Copied: ", src, " -> ", dest)
   } else {
-    warning("Source not found: ", src)
+    stop("Source not found: ", src)
   }
 }
 
@@ -57,23 +57,38 @@ copy_bundle <- function(source_rel, dest_subdir, members) {
   src_dir <- file.path(project_root, source_rel)
   dest_dir <- file.path(site_dir, "content", dest_subdir)
   if (!dir.exists(src_dir)) {
-    warning("Bundle source not found: ", src_dir)
-    return(invisible(NULL))
+    stop("Bundle source not found: ", src_dir)
   }
-  if (!dir.exists(dest_dir)) dir.create(dest_dir, recursive = TRUE)
+  # Validate all required members before replacing a stale deployment bundle.
+  if (!all(file.exists(file.path(src_dir, members)))) {
+    stop("Required bundle members missing: ", src_dir)
+  }
+  if (!requireNamespace("digest", quietly = TRUE)) stop("Package 'digest' is required.")
+  if (dir.exists(dest_dir)) unlink(dest_dir, recursive = TRUE)
+  if (dir.exists(dest_dir)) stop("Cannot clear old bundle: ", dest_dir)
+  if (!dir.create(dest_dir, recursive = TRUE)) stop("Cannot create bundle: ", dest_dir)
   for (member in members) {
     member_path <- file.path(src_dir, member)
-    if (!file.exists(member_path)) {
-      warning("Bundle member not found: ", member_path)
-      next
+    files <- if (dir.exists(member_path)) {
+      file.path(member, list.files(member_path, recursive = TRUE,
+                                  all.files = TRUE, no.. = TRUE))
+    } else {
+      member
     }
-    file.copy(
-      member_path,
-      dest_dir,
-      overwrite = TRUE,
-      recursive = dir.exists(member_path)
-    )
-    message("Copied: ", member_path, " -> ", dest_dir)
+    # Publish assets, not SOURCES.md or other authoring notes/scripts/PDFs.
+    files <- files[!grepl("\\.(md|qmd|r|pdf)$", files, ignore.case = TRUE)]
+    if (!length(files)) stop("Required bundle member has no publishable assets: ", member_path)
+    for (relative_path in files) {
+      src <- file.path(src_dir, relative_path)
+      dest <- file.path(dest_dir, relative_path)
+      if (!dir.exists(dirname(dest))) dir.create(dirname(dest), recursive = TRUE)
+      if (!file.copy(src, dest, overwrite = TRUE)) stop("Bundle copy failed: ", src)
+      if (!identical(digest::digest(file = src, algo = "sha256"),
+                     digest::digest(file = dest, algo = "sha256"))) {
+        stop("Bundle byte verification failed: ", dest)
+      }
+    }
+    message("Copied and verified ", length(files), " files: ", member_path, " -> ", dest_dir)
   }
 }
 
@@ -81,6 +96,16 @@ copy_bundle <- function(source_rel, dest_subdir, members) {
 copy_bundle(
   "analysis/talks/minding-the-agents",
   "docs/minding-the-agents",
+  c("slides.html", "slides_files", "images")
+)
+copy_bundle(
+  "analysis/talks/project-overview",
+  "docs/project-overview",
+  c("slides.html", "slides_files", "images")
+)
+copy_bundle(
+  "analysis/talks/ai4-ds-teams",
+  "docs/ai4-ds-teams",
   c("slides.html", "slides_files", "images")
 )
 

@@ -4,7 +4,7 @@ title: "Absent from Chronic"
 
 ## Predictors of Work Absenteeism Associated with Chronic Conditions Among Canadian Workers
 
-**Authors:** Marc-Andre Blanchette · Oleksandr Koval · Andriy Koval
+**Authors:**  Andriy Koval · Marc-Andre Blanchette · Oleksandr Koval ·
 
 **Data source:** Canadian Community Health Survey (CCHS) — pooled cycles 2010-2011 and 2013-2014
 

@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "minding-the-agents",
+    "status": "PASS",
+    "url": "file:///C:/Users/andriy.koval/Documents/GitHub/absent-from-chronic/_frontend-1/_site/content/docs/minding-the-agents/slides.html#/title-slide",
+    "ready": true,
+    "slides": 18,
+    "images": 15,
+    "brokenImages": [],
+    "mathElements": 0,
+    "failedRequestsOrExceptions": [],
+    "remoteRequests": 0,
+    "preexistingStubRemoteRequests": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap",
+        "documentURL": "file:///C:/Users/andriy.koval/Documents/GitHub/absent-from-chronic/_frontend-1/_site/content/docs/minding-the-agents.html"
+      }
+    ],
+    "deck_sha256": "93EB9C1B6F3CE3B71D1BE03FB87EE315BA34EAEE5D6BAFF8D0EC3D74A212A12D"
+  },
+  {
+    "slug": "project-overview",
+    "status": "PASS",
+    "url": "file:///C:/Users/andriy.koval/Documents/GitHub/absent-from-chronic/_frontend-1/_site/content/docs/project-overview/slides.html#/title-slide",
+    "ready": true,
+    "slides": 30,
+    "images": 17,
+    "brokenImages": [],
+    "mathElements": 6,
+    "failedRequestsOrExceptions": [],
+    "remoteRequests": 0,
+    "preexistingStubRemoteRequests": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap",
+        "documentURL": "file:///C:/Users/andriy.koval/Documents/GitHub/absent-from-chronic/_frontend-1/_site/content/docs/project-overview.html"
+      }
+    ],
+    "deck_sha256": "C41B7CE8A0D4CC895F234AA835443FAEE748DBAF4278D680F284521256C8FA28"
+  },
+  {
+    "slug": "ai4-ds-teams",
+    "status": "PASS",
+    "url": "file:///C:/Users/andriy.koval/Documents/GitHub/absent-from-chronic/_frontend-1/_site/content/docs/ai4-ds-teams/slides.html#/title-slide",
+    "ready": true,
+    "slides": 17,
+    "images": 18,
+    "brokenImages": [],
+    "mathElements": 0,
+    "failedRequestsOrExceptions": [],
+    "remoteRequests": 0,
+    "preexistingStubRemoteRequests": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap",
+        "documentURL": "file:///C:/Users/andriy.koval/Documents/GitHub/absent-from-chronic/_frontend-1/_site/content/docs/ai4-ds-teams.html"
+      }
+    ],
+    "deck_sha256": "BD3743A8D95BCA7F0686DDF9A1906A818FB2182E85687E908969AA9E0ED7A359"
+  }
+]

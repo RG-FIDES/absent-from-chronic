@@ -218,9 +218,9 @@ it.
 
 ### Docs
 
-`Docs` is the final navbar section. It holds the three pages that describe the site, the
-requirements it answers, and the harness that produced it, in this order: `Site Map`,
-`Project Proposal`, then `Minding the Agents`.
+`Docs` is the final navbar section. It holds five pages in this order: `Site Map`,
+`Project Proposal`, `Minding the Agents`, `Project Overview`, then `AI for Data Science Teams`.
+The three talks use Direct Line (REDIRECTED), preserving their standalone revealjs presentation.
 
 #### Site Map
 
@@ -246,17 +246,19 @@ requirements it answers, and the harness that produced it, in this order: `Site 
   report ID of its target (e.g. `eda-5`, `eda-71`, `model-00`, `eda-81`) so readers can trace a
   page back to the corresponding script folder in the reproducible project. `Story 1` is the one
   exception in the navbar itself, but the tree must still annotate it with `eda-81`.
-- **Regeneration mode**: CONTINUE FROM EXISTING DRAFT. `content/site-map.qmd` already exists and
-  is approved. Do not rewrite it from scratch. Apply only these edits:
-  1. Reorder the ASCII tree branches to navbar order and add an `Analysis` branch (one entry:
-     `Story 1` → `analysis/eda-81/eda-81.html`) and a `Docs` branch (`Site Map`, then
-     `Project Proposal`). Remove the standalone `Project` and `Site Map` top-level branches.
-  2. Retarget the Project Proposal link in the **Proposal Coverage** table from
-     `project/project-proposal.html` to `docs/project-proposal.html`.
-  3. Append one **Proposal Coverage** row for `Story 1` (`analysis/story-1.html`), mapped to
-     §5.3 and §5.4, describing it as the interpretation layer that explains the penalty and
-     aligns unadjusted, selected, and adjusted evidence on one axis.
-  Leave the **Content Type** table and all existing coverage row text byte-identical.
+- **Revision mode**: PRESERVE
+- **Revision status**: The 2026-10-14 operation below is consumed. Its baseline hash
+  is historical evidence, not permission to replay the delta. Resulting edited SHA256:
+  `97FE7BFB7B662CBDC6FFE127E9FC06CFB081A71AE0A9D61E362217561C0BF3CB`.
+- **edited_sha256**: `2FE4FD395D6911BC8E2BD128A70E404E4967DB3C75E39D22D13B4EAA6C20F559`
+- **Revision Delta** (approved 2026-10-14): Continue from the current draft. Extend only
+  the Docs navigation branch with `Project Overview` and `AI for Data Science Teams`,
+  after `Minding the Agents`, annotating each with its source talk folder. Append a
+  `Talks` section with links to the three Docs redirect pages. Describe them only as
+  presentations; do not assert that the methodological talks satisfy statistical
+  proposal requirements. Preserve every other section, all existing coverage rows,
+  and the Content Type table byte-identically. Record baseline and resulting hashes
+  in the fidelity report, then consume this operation by changing the mode to PRESERVE.
 - **Inputs**: Contract navigation structure (this file),
   `_frontend-1/content/site-map.qmd` (existing approved draft — base for additive edits),
   `analysis/eda-81/eda-81.html` (interpretation layer over `model-00` and `model-1`),
@@ -288,6 +290,41 @@ requirements it answers, and the harness that produced it, in this order: `Site 
   `slides.html`, `slides_files/`, and `images/` — into
   `_site/content/docs/minding-the-agents/`, preserving the deck's relative `images/` and
   `slides_files/` references.
+
+#### Project Overview
+
+- **Protocol**: Direct Line (REDIRECTED)
+- **Source**: `./analysis/talks/project-overview/slides.html` (rendered revealjs deck from
+  `./analysis/talks/project-overview/slides.qmd`)
+- **Label**: Project Overview
+- **Page**: `content/docs/project-overview.qmd` — a meta-refresh stub forwarding to
+  `project-overview/slides.html`.
+- **Assets**: Copy `slides.html`, `slides_files/`, and `images/` mechanically into
+  `_site/content/docs/project-overview/`, preserving relative references.
+
+#### AI for Data Science Teams
+
+- **Protocol**: Direct Line (REDIRECTED)
+- **Source**: `./analysis/talks/ai4-ds-teams/slides.html` (rendered revealjs deck from
+  `./analysis/talks/ai4-ds-teams/slides.qmd`)
+- **Label**: AI for Data Science Teams
+- **Page**: `content/docs/ai4-ds-teams.qmd` — a meta-refresh stub forwarding to
+  `ai4-ds-teams/slides.html`.
+- **Assets**: Copy `slides.html`, `slides_files/`, and `images/` mechanically into
+  `_site/content/docs/ai4-ds-teams/`, preserving relative references.
+
+### Talk Refresh Scope (2026-10-14)
+
+- Re-render all three talk QMD sources with `-M html-math-method:mathml` before
+  rendering the frontend, retaining native mathematics without a CDN dependency. Do not edit their
+  source prose or publish their R scripts, authoring contracts, PDFs, or source notes.
+- Preserve all other existing EDITED prose, including the human-edited home page.
+  The Site Map delta above is the only approved prose revision.
+- Extend the existing navbar, render list, bundle-copy hook, and fidelity checks for
+  the two new redirect pages. Retain all existing site entries, including entries
+  not yet reflected in older sections of this contract.
+- Verify all three Docs links and redirects, byte-identical copied bundles, and
+  locally referenced slide dependencies within the rendered site.
 
 ---
 

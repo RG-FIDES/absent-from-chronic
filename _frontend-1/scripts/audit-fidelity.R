@@ -1,3 +1,4 @@
+# Purpose: Run baseline publishing checks plus the scoped three-talk fidelity gate.
 rm(list = ls(all.names = TRUE)) # Clear the memory of variables from previous run.
 cat("\014") # Clear the console
 cat("Working directory: ", getwd()) # Must be set to Project Directory
@@ -66,7 +67,7 @@ protocol_mode_output_mapping <- list(
 )
 
 output_type_counts <- lapply(protocol_mode_output_mapping, function(pattern) {
-  count_matches(contract_path, pattern)
+  count_matches(contract_path, paste0("^- \\*\\*Protocol\\*\\*: ", pattern))
 })
 
 verbatim_count <- output_type_counts$VERBATIM
@@ -118,6 +119,18 @@ checks[[length(checks) + 1L]] <- check_condition(
   fail_is_warn = TRUE
 )
 
+talk_audit <- tryCatch({
+  verifier <- new.env()
+  sys.source(file.path(frontend_path, "scripts/verify-talks.R"), envir = verifier)
+  verifier$verify_talk_refresh(frontend_path)
+}, error = function(error) {
+  list(checks = list(list(status = "fail", message = paste(
+    "Talk verification could not complete:", conditionMessage(error),
+    "Remediation: resolve the missing dependency or artifact and rerun."
+  ))), notes = character())
+})
+checks <- c(checks, talk_audit$checks)
+
 for (chk in checks) {
   overall_status <- merge_status(overall_status, chk$status)
 }
@@ -152,10 +165,12 @@ for (i in seq_along(checks)) {
 report_lines <- c(
   report_lines,
   "",
+  talk_audit$notes,
   "## Notes",
   "",
-  "- This template script provides baseline structural and metadata checks.",
-  "- Extend with page-level hash and transform-diff checks for strict enforcement."
+  "- This run adds scoped slide, navigation, dependency, bundle SHA256, and bounded revision checks to the existing baseline gate.",
+  "- Existing VERBATIM/ADAPTED/COMPOSED pages outside the approved Site Map delta were preserved, not reassembled; their historical protocol issues remain outside this update.",
+  "- Metadata warnings require contract-owner reconciliation, not an implicit refresh of EDITED prose."
 )
 
 writeLines(report_lines, report_path, useBytes = TRUE)

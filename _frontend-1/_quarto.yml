@@ -4,6 +4,7 @@ project:
   pre-render:
     - scripts/copy-contract-assets.R
   post-render:
+    # Mechanically copies standalone reports and all three filtered talk bundles.
     - scripts/copy-analysis-html.R
   render:
     - content/index.qmd
@@ -30,6 +31,8 @@ project:
     - content/site-map.qmd
     - content/docs/project-proposal.qmd
     - content/docs/minding-the-agents.qmd
+    - content/docs/project-overview.qmd
+    - content/docs/ai4-ds-teams.qmd
 
 website:
   title: "Absent from Chronic"
@@ -96,6 +99,10 @@ website:
             href: content/docs/project-proposal.qmd
           - text: "Minding the Agents"
             href: content/docs/minding-the-agents.qmd
+          - text: "Project Overview"
+            href: content/docs/project-overview.qmd
+          - text: "AI for Data Science Teams"
+            href: content/docs/ai4-ds-teams.qmd
     right:
       - icon: github
         href: https://github.com/RG-FIDES/absent-from-chronic

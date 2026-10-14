@@ -85,3 +85,17 @@
   reorder branches, add the `Analysis` and `Docs` branches, retarget the Project Proposal link,
   and append one coverage row for `Story 1`. Leave the **Content Type** table and all existing
   coverage row text unchanged.
+
+## 2026-10-14 - Publish All Three Talks Under Docs
+
+- **Audience and tone**: Preserve the existing research documentation site and its prose.
+- **Approved action**: Add `Project Overview` and `AI for Data Science Teams` after
+  `Minding the Agents` in Docs; refresh all three presentations from their QMD sources.
+- **Protocol**: Direct Line (REDIRECTED), with a separate `slides.html`, `slides_files/`,
+  and `images/` bundle for each talk under `_site/content/docs/<talk>/`.
+- **Site Map**: Apply a hash-guarded REVISE_IN_PLACE operation: extend only the Docs
+  branch and append links to all three presentations. Preserve existing coverage text.
+- **Preservation**: All other EDITED prose is PRESERVE, especially the current
+  human-edited home page. Do not edit talk sources or remove existing site entries.
+- **Verification**: Re-render each talk, render frontend 1, run its fidelity audit,
+  and verify navigation, redirects, bundle equality, and local slide dependencies.

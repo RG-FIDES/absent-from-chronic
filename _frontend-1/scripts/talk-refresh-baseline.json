@@ -1,0 +1,177 @@
+{
+  "operation": "2026-10-14-three-talks",
+  "hashes": {
+    "_frontend-1/content/_pipeline-diagram.qmd": "3E4A9C10213D43711D0CC659E0F254BE0B9A3F1C35A584BCA7215E357CBA62AB",
+    "_frontend-1/content/analysis/story-1.qmd": "286265ED13C8344FF77CAB2FB9040000939E59F80A0E90FBBC320672A7531DF2",
+    "_frontend-1/content/analysis/story-2.qmd": "4B8E9A3E6F3C832BEFA8247BE1ED5AE1DA3133A91C7B2CA3EF344439D8CF3EA3",
+    "_frontend-1/content/data-primer/univariate-distributions.qmd": "BF7F72D1F63943C6369B77F415C5604248EBD975B962C999DEBC53096192C3FD",
+    "_frontend-1/content/data-primer/variable-inclusion.qmd": "8B5EAB49A2E70E037A4A0EAD1F061D4D538ACDE8A86C52A77E078E9547747F93",
+    "_frontend-1/content/docs/minding-the-agents.qmd": "23C111CBADF57DB153D3B052BE4E438E67B50E3AE255EE6B00EFB7C1D47EAF65",
+    "_frontend-1/content/docs/project-proposal.qmd": "BE1CC08F234CE8B3C6F116DD2AA5CA85D6761C8A2BE5216303917648CFAEA221",
+    "_frontend-1/content/index.qmd": "507B8415CAA9497DC7E7A438C1F545CB2B327C06B62EC1047B71102C8D6AF705",
+    "_frontend-1/content/model/bivariate-models.qmd": "9EF0131E82D5967AD7B1476B61E4A06728A7C807EBEA54E88DCE7D5AFDB0175B",
+    "_frontend-1/content/model/condition-specific-models.qmd": "53891F95E88FB9C0791C12D6D22417C1A9DF41C6C81BFDE038A994733B20F39B",
+    "_frontend-1/content/model/lasso-rehearsal.qmd": "DF15CBEF4BB032487E6B84BFEF0077026ABA6FDC49636DC3E1A75239956B9717",
+    "_frontend-1/content/model/sex-stratified-models.qmd": "E7CE44958C1DD138847EE4D1F19D212D5798F1D973E201F2703BA5F341EB3F87",
+    "_frontend-1/content/model/variable-selection.qmd": "BF97AC833415843ED2E8F99A50BD819D1FF412AEBDE480D64B981DE89F9197C8",
+    "_frontend-1/content/outcome/day-decomposition.qmd": "A0B9B2A4D6BCEB076243CFA181FD591FCBAA13301BC8DC71EEFD11B5B8E45A24",
+    "_frontend-1/content/outcome/distribution-shapes.qmd": "A99305207E4CB27501575190FA9C3BEB9E36085D42B3B40209B75553293494E5",
+    "_frontend-1/content/outcome/rescaling.qmd": "C62C1E5B48FE93850D2FAD20FFCE3BACCDDD404CB915D68A6D54D2CF4007BF7A",
+    "_frontend-1/content/pipeline/cache-manifest.qmd": "816B05CAAD2064E34C8522C64FF801BA2D22A4BC445DB161D08428B50B6C6A16",
+    "_frontend-1/content/pipeline/input-manifest.qmd": "0D6ACCD426E5D7F562B6088EBF79E1BE2B7BE994171494ED9B9FAE740BC8EEFF",
+    "_frontend-1/content/pipeline/pipeline-guide.qmd": "4349C06BC7239AB876F0737D96DAAD2090DC14CAA27CD9E35458E8551DFB6DF0",
+    "_frontend-1/content/predictors/exposure.qmd": "215CEA20B24F93D5C5BC9B5FB450DBAF53BFEFC22C1EF8F61FC709A7FB0AC46A",
+    "_frontend-1/content/predictors/facilitating.qmd": "2E0B6241A87CC8C10D7A7461BE480EAF9D2FB3561B5DDB37A0D78ACBC425042F",
+    "_frontend-1/content/predictors/missingness.qmd": "569A332DE30B2AC1DF0A7EDD6B57FFE6628B20136053F5A8E8926A405F1A1643",
+    "_frontend-1/content/predictors/needs.qmd": "1461F822DB7289B9075DE816215507E247A525FDA4D24C9F57178C271539A275",
+    "_frontend-1/content/predictors/predisposing.qmd": "839D611144D5458D0C67F4BBEEB65B72A3A50E345D0E330F294544A7623B48FF",
+    "_frontend-1/content/site-map.qmd": "2FE4FD395D6911BC8E2BD128A70E404E4967DB3C75E39D22D13B4EAA6C20F559",
+    "analysis/talks/ai4-ds-teams/render-talk-pdf.R": "61AB0B4B6F55BFDEF38CCD54C2DC7847466677073DE66CC8AFF54FE7BE589F7E",
+    "analysis/talks/ai4-ds-teams/slides.qmd": "065F83696514103FE74E66C35DF0C51DD1CEF8E7EB1AEB6A81C254A3FF638106",
+    "analysis/talks/minding-the-agents/slides.qmd": "B887557969E6F042571042BCF0956BD7047E374FDC32005CC260C6EA4A10080A",
+    "analysis/talks/project-overview/slides.qmd": "10809D95151BBE5D8C2EB103C840D1C18FFA12713D7351CF9C590627AE205EC5",
+    ".gitignore": "9C3B0591629BE14C2A2040673B55FBBC089BCA54F0EFD2A94D2C4E8C0B953198",
+    "_frontend-1/publishing-contract.prompt.md": "3CB37F0534B137E937CA92DC4543E54082180770B2CB2E6280ABF978434676EF",
+    "_frontend-1/README.md": "9335CC8D3AE726D87349B25B0C5A28C732C107199098B4CA0A4A1D712D8FEBCA"
+  },
+  "render": ["content/index.qmd", "content/data-primer/variable-inclusion.qmd", "content/data-primer/univariate-distributions.qmd", "content/predictors/exposure.qmd", "content/predictors/predisposing.qmd", "content/predictors/facilitating.qmd", "content/predictors/needs.qmd", "content/predictors/missingness.qmd", "content/outcome/day-decomposition.qmd", "content/outcome/distribution-shapes.qmd", "content/outcome/rescaling.qmd", "content/model/bivariate-models.qmd", "content/model/lasso-rehearsal.qmd", "content/model/variable-selection.qmd", "content/model/condition-specific-models.qmd", "content/model/sex-stratified-models.qmd", "content/analysis/story-1.qmd", "content/analysis/story-2.qmd", "content/pipeline/pipeline-guide.qmd", "content/pipeline/cache-manifest.qmd", "content/pipeline/input-manifest.qmd", "content/site-map.qmd", "content/docs/project-proposal.qmd", "content/docs/minding-the-agents.qmd"],
+  "navbar": {
+    "left": [
+      {
+        "text": "Data Primer",
+        "menu": [
+          {
+            "text": "Variable Inclusion",
+            "href": "content/data-primer/variable-inclusion.qmd"
+          },
+          {
+            "text": "Univariate Distributions (data-primer-1)",
+            "href": "content/data-primer/univariate-distributions.qmd"
+          }
+        ]
+      },
+      {
+        "text": "Predictors",
+        "menu": [
+          {
+            "text": "Exposure: Chronic Conditions (eda-61)",
+            "href": "content/predictors/exposure.qmd"
+          },
+          {
+            "text": "Predisposing: Socio-demographic (eda-62)",
+            "href": "content/predictors/predisposing.qmd"
+          },
+          {
+            "text": "Facilitating: Health System & Behaviours (eda-63)",
+            "href": "content/predictors/facilitating.qmd"
+          },
+          {
+            "text": "Needs: Perceived Health & Limitations (eda-64)",
+            "href": "content/predictors/needs.qmd"
+          },
+          {
+            "text": "Missingness (eda-65)",
+            "href": "content/predictors/missingness.qmd"
+          }
+        ]
+      },
+      {
+        "text": "Outcome",
+        "menu": [
+          {
+            "text": "Outcome: LOP Day Decomposition (eda-5)",
+            "href": "content/outcome/day-decomposition.qmd"
+          },
+          {
+            "text": "Outcome: Distribution Shapes (eda-71)",
+            "href": "content/outcome/distribution-shapes.qmd"
+          },
+          {
+            "text": "Outcome: Rescaling (eda-72)",
+            "href": "content/outcome/rescaling.qmd"
+          }
+        ]
+      },
+      {
+        "text": "Model",
+        "menu": [
+          {
+            "text": "Bivariate Models (model-00)",
+            "href": "content/model/bivariate-models.qmd"
+          },
+          {
+            "text": "Lasso Rehearsal with Predisposing (model-0)",
+            "href": "content/model/lasso-rehearsal.qmd"
+          },
+          {
+            "text": "Variable Selection with Lasso (model-1)",
+            "href": "content/model/variable-selection.qmd"
+          },
+          {
+            "text": "Condition-Specific Models (model-2)",
+            "href": "content/model/condition-specific-models.qmd"
+          },
+          {
+            "text": "Sex-Stratified Models (model-3)",
+            "href": "content/model/sex-stratified-models.qmd"
+          }
+        ]
+      },
+      {
+        "text": "Analysis",
+        "menu": [
+          {
+            "text": "Story 1: Reading the Four Models (eda-81)",
+            "href": "content/analysis/story-1.qmd"
+          },
+          {
+            "text": "Story 2: What the Three Frames Say (eda-82)",
+            "href": "content/analysis/story-2.qmd"
+          }
+        ]
+      },
+      {
+        "text": "Pipeline",
+        "menu": [
+          {
+            "text": "Pipeline Guide",
+            "href": "content/pipeline/pipeline-guide.qmd"
+          },
+          {
+            "text": "CACHE Manifest",
+            "href": "content/pipeline/cache-manifest.qmd"
+          },
+          {
+            "text": "INPUT Manifest",
+            "href": "content/pipeline/input-manifest.qmd"
+          }
+        ]
+      },
+      {
+        "text": "Docs",
+        "menu": [
+          {
+            "text": "Site Map",
+            "href": "content/site-map.qmd"
+          },
+          {
+            "text": "Project Proposal",
+            "href": "content/docs/project-proposal.qmd"
+          },
+          {
+            "text": "Minding the Agents",
+            "href": "content/docs/minding-the-agents.qmd"
+          }
+        ]
+      }
+    ],
+    "right": [
+      {
+        "icon": "github",
+        "href": "https://github.com/RG-FIDES/absent-from-chronic",
+        "aria-label": "Source repository on GitHub",
+        "target": "_blank"
+      }
+    ]
+  }
+}
