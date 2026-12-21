@@ -1,7 +1,7 @@
 ---
 name: update-frontend
-description: 'Propagate analyst edits from RAW repository sources through EDITED content/ into the PRINTED _site/ of the frontend named by the mandatory frontend ID argument, choosing the correct lane (scripts, Writer, or Interviewer) per changed source. Use when: refreshing a frontend after editing a .md document, an analysis report, or a page that feeds the Pipeline Guide/Home/Site Map, or after a site structure change.'
-argument-hint: 'Required: the frontend ID (for example `1` for `_frontend-1`). Optional: name the changed source(s) to scope the update.'
+description: 'Propagate completed analyst edits from RAW sources through EDITED content/ into PRINTED _site/ for a mandatory frontend ID. Use when: the user says they updated a page, refreshed or edited a report, changed words or graphs and now want to publish; promoting a commit or range into a named frontend; refreshing source documents, reports, dependent home or index content, or an approved structure change. Classify and preview scope before unapproved writes; do not redo completed authoring.'
+argument-hint: 'Required: the frontend ID (for example `2` for `_frontend-2`). Optional: changed source paths, a commit or range, and a preview-only request.'
 user-invocable: true
 ---
 
@@ -34,6 +34,20 @@ before doing anything else — never guess a default and never assume
 
 Optionally the user may name changed sources after the ID to scope the update,
 for example `/update-frontend 1 manipulation/pipeline.md`.
+
+The user may instead identify a commit or range in natural language, for example
+"Preview promotion of commit 2e62a15 into frontend 2; do not write or render."
+Respect preview-only scope. Naming a commit selects changes, not permission to
+overwrite existing drafts or include later working-tree changes.
+
+## Authoring Versus Publication
+
+For a bounded edit still to be made to an analytical QMD under `analysis/`, use
+`/revise-analysis-page`. For a bounded edit to frontend-authored prose, use
+`/revise-frontend-page`. Changes to site structure require the Publishing
+Interviewer. Source documents elsewhere follow their own namespace rules.
+Completed manual edits need no repeat authoring pass; this skill handles their
+publication. A redirect wrapper is not the report body it points to.
 
 ## When to Use
 
@@ -79,7 +93,8 @@ verbatim.
 
 ### Step 1 - Determine What Changed
 
-Discover changed RAW sources:
+When the user supplies a commit or range, inspect that explicit change set
+instead of relying on unstaged/staged diffs. Otherwise discover changed sources:
 
 ```powershell
 git diff --name-only
@@ -91,12 +106,29 @@ inspect `_site/` to decide what to do; it is generated output. Do inspect
 `content/` before any prose-bearing update because it contains durable,
 human-edited EDITED drafts. Existing prose defaults to preservation.
 
+Compare selected source versions and current EDITED files with the last approved
+publication baselines. Report later working-tree changes separately; do not
+silently include them or reset files to the selected commit. Identify missing
+or stale rendered artifacts, including Git-ignored HTML and snippets. A source
+commit alone does not establish artifact freshness or authorize analytical runs.
+
 ### Step 2 - Classify Each Changed Source Against The Contract
 
 Open `_frontend-<ID>/publishing-contract.prompt.md` and locate each changed
-source. The row that names it gives its page and **protocol**; the protocol
-selects the lane in the routing table below. A source absent from the contract
-is not published by this frontend — flag it and stop.
+source, resolving authoring QMD/R files to registered HTML or snippet outputs
+when the contract publishes those products. Do not treat paired source edits as
+unpublished solely because the registry names their rendered artifact. The row
+gives the page and **protocol**, selecting the lane below. A source with no
+contracted publication dependency is unpublished; flag it, do not invent a page,
+and stop for a scope decision.
+
+Preview direct refresh targets, dependent summaries requiring review, baseline
+conflicts, and required renders. Dependencies are not permission to rewrite
+composed prose. Confirm the frontend's scripts and auditor support the approved
+revision operation before writing. If they support only initialization, stop
+and report that limitation; do not replay initialization or regenerate hashes
+to hide drift. Preserve the previous checkpoint when recording an approved
+revision. A preview-only request ends with this report, without writes or renders.
 
 ### Step 3 - Execute The Lane For Each Change
 

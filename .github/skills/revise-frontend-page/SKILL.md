@@ -1,6 +1,6 @@
 ---
 name: revise-frontend-page
-description: 'Safely revise one existing human-edited page in a Publishing Orchestra frontend without regenerating or overwriting its accepted prose. Use when: agentically editing an existing _frontend-N/content .qmd or .md page after manual human edits; preserving the current EDITED page as the status quo; aligning its contract before a bounded in-place revision.'
+description: 'Safely revise one existing human-edited page in a Publishing Orchestra frontend without regenerating or overwriting accepted prose. Use when: the user wants to edit home, section index, Docs index, or Site Map wording without changing site structure; agentically editing an existing _frontend-N/content .qmd or .md page after manual edits; aligning its contract before a bounded in-place revision. Source-report refreshes belong to update-frontend; structural changes belong to Publishing Interviewer.'
 argument-hint: 'Required: <frontend-id> <page-name-or-content-path>. Optional: describe the bounded revision, for example `/revise-frontend-page 1 content/index.qmd tighten the opening paragraph`.'
 user-invocable: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: revise-analysis-page
-description: 'Safely revise one existing human-edited Quarto page in analysis/ without regenerating or overwriting accepted prose. Use when: agentically editing an existing analysis/*/*.qmd after manual human edits; resuming an EDA, report, model, talk, or data primer while preserving the current QMD as the status quo; coordinating bounded QMD changes with its paired R script and available contract or intent record.'
+description: 'Safely revise one existing human-edited Quarto page in analysis/ without regenerating or overwriting accepted prose. Use when: the user wants to edit report wording, captions, graphs, or tables in an existing analytical QMD; agentically editing after manual human edits; resuming an EDA, report, model, talk, or data primer; coordinating bounded QMD changes with its paired R script and intent record. Completed edits awaiting publication belong to update-frontend, not another authoring pass.'
 argument-hint: 'Required: <analysis-page-name-or-path>. Optional: describe the bounded revision, for example `/revise-analysis-page eda-72.qmd strengthen the interpretation below g24`.'
 user-invocable: true
 ---

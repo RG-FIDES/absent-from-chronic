@@ -113,6 +113,34 @@ orchestra agents directly for broad analytical development, site planning, or
 structural change. Both skills preserve content outside the stated Revision
 Delta and stop if the baseline changes before writing.
 
+## Editing And Publication Intent
+
+When the user says they updated a page, refreshed a report, edited words or
+graphs, or now want to publish, distinguish unfinished authoring from completed
+edits awaiting publication. These phrases are routing cues, not authorization
+to overwrite, render, run analyses, or change site structure.
+
+| User Situation | Route |
+| --- | --- |
+| Bounded revision of an existing analytical QMD under `analysis/` | `/revise-analysis-page`; validate/render upstream, then `/update-frontend` only when publication is requested |
+| Revision of a source Markdown or QMD elsewhere in the repository | Follow the source namespace's rules; pipeline material belongs to Pipeline Engineer; publication is a separate `/update-frontend` operation |
+| Bounded revision of frontend-authored home, section, or Site Map prose without structural change | `/revise-frontend-page`; preserve unrelated prose and reconcile its contract entry |
+| Changes to navigation, page membership, source identity, audience, or structure and content together | Publishing Interviewer revises the contract; Publishing Writer executes approved changes |
+| Completed manual edits or a commit to publish | `/update-frontend <ID>`; do not repeat authoring through a revision skill |
+| Unclear source, browser-only issue, HTML-only edit, or another task | Trace the page to its owner; ask one focused question if needed before choosing a route |
+
+For publication, require the destination frontend ID and identify the changed
+source paths or commit/range. Offer an impact preview when approval or scope is
+unclear. A source-backed result embedded on the home page belongs upstream;
+a report redirect wrapper is not its prose. Preserve downstream edits and stop
+on conflicts or unsupported refresh mechanics. Do not infer permission to add
+unpublished sources or touch other frontends.
+
+Explain only the relevant route and next step, not all three skills on every
+request. For user orientation, consult
+`libs/guides/how-to-edit-and-update-frontends.md`. This is instruction-based
+routing, not a language-monitoring hook.
+
 ## Data Provenance and Artifact Tracking
 
 Artifacts flow through orchestras in sequence:
